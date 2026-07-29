@@ -74,12 +74,12 @@
 <div class="card">
   <div class="step">1 · The deal</div>
   <div class="grid">
-    <div><label>Client name</label><input type="text" id="f-name" placeholder="e.g. Rakesh" autocomplete="off"></div>
-    <div><label>Client WhatsApp (optional)</label><input type="tel" id="f-phone" placeholder="9876543210" autocomplete="off"></div>
-    <div><label>Exact locality / society</label><input type="text" id="f-loc" list="loc-list" placeholder="e.g. UIT Sector 6, Bhiwadi" autocomplete="off"><datalist id="loc-list"></datalist></div>
-    <div><label>Property type</label><input type="text" id="f-type" list="type-list" placeholder="e.g. 2BHK flat" autocomplete="off"><datalist id="type-list"></datalist></div>
-    <div><label>Who they dealt with (optional)</label><input type="text" id="f-agent" placeholder="e.g. Pradeep ji" autocomplete="off"></div>
-    <div><label>Language</label><select id="f-lang">
+    <div><label for="f-name">Client name</label><input type="text" id="f-name" placeholder="e.g. Rakesh" autocomplete="off"></div>
+    <div><label for="f-phone">Client WhatsApp (optional)</label><input type="tel" id="f-phone" placeholder="9876543210" autocomplete="off"></div>
+    <div><label for="f-loc">Exact locality / society</label><input type="text" id="f-loc" list="loc-list" placeholder="e.g. UIT Sector 6, Bhiwadi" autocomplete="off"><datalist id="loc-list"></datalist></div>
+    <div><label for="f-type">Property type</label><input type="text" id="f-type" list="type-list" placeholder="e.g. 2BHK flat" autocomplete="off"><datalist id="type-list"></datalist></div>
+    <div><label for="f-agent">Who they dealt with (optional)</label><input type="text" id="f-agent" placeholder="e.g. Pradeep ji" autocomplete="off"></div>
+    <div><label for="f-lang">Language</label><select id="f-lang">
       <option value="en">English</option>
       <option value="hinglish">Hinglish (Roman Hindi)</option>
       <option value="hi">Hindi (देवनागरी)</option>
@@ -92,7 +92,7 @@
   </fieldset>
 
   <div style="margin-top:14px">
-    <label>Anything they said in their own words (optional — the most valuable input)</label>
+    <label for="f-quote">Anything they said in their own words (optional — the most valuable input)</label>
     <input type="text" id="f-quote" placeholder='e.g. "aapne jo bola wahi rate mila"' autocomplete="off">
   </div>
 
@@ -345,8 +345,11 @@
     return a;
   }
   function fill(s, v) {
+    // Tidy up the gaps an empty {var} leaves behind — but only spaces and tabs, never
+    // newlines: the same function fills the multi-paragraph WhatsApp message, and
+    // collapsing \n there glues the review link to the paragraph after it.
     return String(s).replace(/\{(\w+)\}/g, function (m, k) { return v[k] == null ? '' : v[k]; })
-      .replace(/\s{2,}/g, ' ').replace(/\s+([.,!।])/g, '$1').trim();
+      .replace(/[ \t]{2,}/g, ' ').replace(/[ \t]+([.,!।])/g, '$1').trim();
   }
   // Word-set overlap, used both between the three drafts and against every review already
   // sent — two reviews sharing most of their words look coordinated to Google.
