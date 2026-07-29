@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Shivam Properties — Review Request Generator</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, sans-serif; background: #0f1115; color: #e8eaf0; padding: 14px 14px 40px; line-height: 1.5; }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  h1 { font-size: 20px; margin-bottom: 6px; }
+  .sub { color: #9aa3b2; font-size: 13.5px; margin-bottom: 16px; }
+  .rules { background: #181c24; border: 1px solid #262c38; border-left: 3px solid #d9a441; border-radius: 10px; padding: 13px 15px; font-size: 13px; color: #9aa3b2; margin-bottom: 18px; }
+  .rules b { color: #e8eaf0; }
+  .card { background: #181c24; border: 1px solid #262c38; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  .step { font-size: 15px; color: #d9a441; margin-bottom: 12px; font-weight: 700; }
+  .grid { display: grid; gap: 12px; grid-template-columns: 1fr; }
+  @media (min-width: 620px) { .grid { grid-template-columns: 1fr 1fr; } }
+  label { display: block; font-size: 12.5px; color: #9aa3b2; margin-bottom: 4px; font-weight: 600; }
+  input[type=text], input[type=tel], select, textarea {
+    width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #333a48;
+    background: #10141b; color: #e8eaf0; font-size: 15px; font-family: inherit;
+  }
+  textarea { line-height: 1.55; resize: vertical; }
+  fieldset { border: 1px solid #262c38; border-radius: 10px; padding: 12px; margin-top: 14px; }
+  legend { font-size: 12.5px; color: #d9a441; font-weight: 700; padding: 0 6px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { display: flex; align-items: center; gap: 7px; border: 1px solid #333a48; border-radius: 999px;
+          padding: 7px 13px; font-size: 13px; color: #9aa3b2; cursor: pointer; margin: 0; font-weight: 600; }
+  .chip.on { border-color: #d9a441; color: #e8eaf0; }
+  .chip input { accent-color: #d9a441; }
+  .confirm { display: flex; gap: 9px; align-items: flex-start; margin-top: 14px; font-size: 13px; color: #9aa3b2; font-weight: 500; }
+  .confirm input { margin-top: 3px; accent-color: #d9a441; width: 17px; height: 17px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 14px; }
+  .btn { padding: 11px 16px; border: 1px solid #333a48; border-radius: 9px; font-size: 14px; font-weight: 700;
+         cursor: pointer; font-family: inherit; text-decoration: none; display: inline-block; background: #2a3140; color: #e8eaf0; }
+  .btn-gold { background: #d9a441; color: #17130a; border-color: #d9a441; }
+  .btn-wa { background: #25d366; color: #06280f; border-color: #25d366; }
+  .btn-sm { padding: 5px 11px; font-size: 12.5px; }
+  .err { color: #ff8f8f; font-size: 13px; margin-top: 10px; min-height: 1em; }
+  .hint { font-size: 12.5px; color: #9aa3b2; margin-bottom: 10px; }
+  .hint code { font-size: 11.5px; word-break: break-all; color: #35d6f4; }
+  .draft { background: #10141b; border: 1px solid #262c38; border-radius: 10px; padding: 13px; margin-bottom: 12px; }
+  .draft-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 9px; }
+  .draft-head strong { color: #d9a441; font-size: 13.5px; }
+  .draft-head .actions { margin: 0; }
+  .checks { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 9px; font-size: 11.5px; }
+  .checks span { border: 1px solid #333a48; border-radius: 6px; padding: 3px 8px; color: #9aa3b2; }
+  .checks span.ok { color: #35d6f4; border-color: #23404c; }
+  .checks span.warn { color: #ffc46b; border-color: #6b5626; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 7px 8px; border-top: 1px solid #262c38; }
+  th { color: #d9a441; }
+  .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #2ea86f;
+           color: #04120a; padding: 10px 18px; border-radius: 8px; font-weight: 700; display: none; z-index: 9; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>⭐ Review Request Generator</h1>
+<p class="sub">Internal tool for Shivam Properties · nothing is sent anywhere · everything stays in this phone/browser</p>
+
+<div class="rules">
+  <b>How this is meant to be used.</b> Only after a real, completed deal with a real client.
+  The drafts are a convenience so a busy buyer doesn't have to compose from scratch — they must
+  stay free to edit them, write their own, or ignore you. Never offer anything in exchange for a
+  review, never post on a client's behalf, and never send the same wording twice: Google filters
+  near-duplicate reviews, and this tool checks every draft against everything you have already sent.
+</div>
+
+<!-- 1 · deal ------------------------------------------------------------- -->
+<div class="card">
+  <div class="step">1 · The deal</div>
+  <div class="grid">
+    <div><label>Client name</label><input type="text" id="f-name" placeholder="e.g. Rakesh" autocomplete="off"></div>
+    <div><label>Client WhatsApp (optional)</label><input type="tel" id="f-phone" placeholder="9876543210" autocomplete="off"></div>
+    <div><label>Exact locality / society</label><input type="text" id="f-loc" list="loc-list" placeholder="e.g. UIT Sector 6, Bhiwadi" autocomplete="off"><datalist id="loc-list"></datalist></div>
+    <div><label>Property type</label><input type="text" id="f-type" list="type-list" placeholder="e.g. 2BHK flat" autocomplete="off"><datalist id="type-list"></datalist></div>
+    <div><label>Who they dealt with (optional)</label><input type="text" id="f-agent" placeholder="e.g. Pradeep ji" autocomplete="off"></div>
+    <div><label>Language</label><select id="f-lang">
+      <option value="en">English</option>
+      <option value="hinglish">Hinglish (Roman Hindi)</option>
+      <option value="hi">Hindi (देवनागरी)</option>
+    </select></div>
+  </div>
+
+  <fieldset>
+    <legend>What we actually did best for them — pick 1 to 3</legend>
+    <div class="chips" id="benefit-chips"></div>
+  </fieldset>
+
+  <div style="margin-top:14px">
+    <label>Anything they said in their own words (optional — the most valuable input)</label>
+    <input type="text" id="f-quote" placeholder='e.g. "aapne jo bola wahi rate mila"' autocomplete="off">
+  </div>
+
+  <label class="confirm">
+    <input type="checkbox" id="f-real">
+    <span>This was a real, completed deal with this client, and they stay free to edit or ignore these drafts.</span>
+  </label>
+
+  <div class="actions">
+    <button type="button" class="btn btn-gold" id="btn-gen">Generate 3 drafts</button>
+    <button type="button" class="btn" id="btn-regen" hidden>Regenerate (different wording)</button>
+  </div>
+  <p class="err" id="gen-err" role="status" aria-live="polite"></p>
+</div>
+
+<!-- 2 · drafts ----------------------------------------------------------- -->
+<div id="drafts" aria-live="polite"></div>
+
+<!-- 3 · the ask ---------------------------------------------------------- -->
+<div class="card" id="ask-card" hidden>
+  <div class="step">2 · The message to send</div>
+  <p class="hint">Ticked drafts go in as options. Two is usually right — three starts to feel like a script.</p>
+  <textarea id="ask-text" rows="16" spellcheck="false"></textarea>
+  <div class="actions">
+    <a class="btn btn-wa" id="wa-link" href="#" target="_blank" rel="noopener">Open in WhatsApp</a>
+    <button type="button" class="btn" data-copy="ask-text">Copy message</button>
+    <button type="button" class="btn" id="btn-question">Question version instead</button>
+    <button type="button" class="btn" id="btn-log">Mark as sent &amp; log</button>
+  </div>
+  <p class="hint" style="margin:12px 0 0">Review link used: <code id="link-echo"></code></p>
+</div>
+
+<!-- 4 · log -------------------------------------------------------------- -->
+<div class="card">
+  <div class="step">3 · Sent log</div>
+  <p class="hint">Saved in this browser only. It exists so we never ask the same person twice, and never send wording close to a review already posted.</p>
+  <div id="log-out"></div>
+  <div class="actions">
+    <button type="button" class="btn" id="btn-csv">Export CSV</button>
+    <button type="button" class="btn" id="btn-clear">Clear log</button>
+  </div>
+</div>
+
+</div>
+<div class="toast" id="toast">Copied ✅</div>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+
+  // ── Business constants (mirrors src/config.ts of the website) ────────────
+  var BRAND = 'Shivam Properties';
+  var PLACE_ID = 'ChIJI9dXQz1IDTkREz_x7dguyY0';
+  var REVIEW_LINK = 'https://search.google.com/local/writereview?placeid=' + PLACE_ID;
+  var LOG_KEY = 'sp-review-log-v1';
+
+  var LOCALITIES = ['Alwar Bypass Road, Bhiwadi','UIT Sectors, Bhiwadi','Sector 51, Bhiwadi','Sector 53, Bhiwadi',
+    'UIT Sector 4, Bhiwadi','UIT Sector 6, Bhiwadi','UIT Sector 8, Bhiwadi','Bhiwadi Phase 1','Bhiwadi Phase 2',
+    'Bhiwadi Phase 3','Bhiwadi Phase 4','Ashiana Aangan, Bhiwadi','Omaxe City, Bhiwadi','MVL Coral, Bhiwadi',
+    'Chopanki RIICO area','Khushkhera RIICO area','Salarpur, Bhiwadi','Tapukara','Dharuhera','Tijara Road, Bhiwadi',
+    'Bhagat Singh Colony, Bhiwadi','Santoshi Nagar, Bhiwadi'];
+  var TYPES = ['1BHK flat','2BHK flat','3BHK flat','4BHK flat','builder floor','independent house','villa',
+    'residential plot','industrial plot','commercial shop','office space','ready-to-move flat','resale flat','rental flat'];
+
+  // The benefit is what Google actually lifts out as a bolded justification, so each one
+  // is a distinct checkable thing we did — not a mood.
+  var BENEFITS = [
+    ['paperwork', 'Registry / paperwork handled'],
+    ['price', 'Negotiated a better price'],
+    ['legal', 'Title & document verification'],
+    ['fast', 'Fast closing'],
+    ['transparent', 'Transparent, no hidden charges'],
+    ['loan', 'Home loan coordination'],
+    ['options', 'Only genuine options, no pressure'],
+    ['support', 'Help after registry (possession, mutation)'],
+    ['area', 'Honest local area knowledge'],
+    ['responsive', 'Always reachable, quick replies']
+  ];
+
+  // ── Phrase bank ─────────────────────────────────────────────────────────
+  // Three slots per review: an opener carrying {type} in {loc}, one or two benefit
+  // sentences, and a closer. Keeping them separate is what produces genuinely different
+  // reviews instead of one template with synonyms swapped in.
+  var BANK = {
+    en: {
+      openers: [
+        'We bought a {type} in {loc} through {brand} last month and the whole process was a lot smoother than we expected.',
+        'Found our {type} in {loc} with the help of {brand}.',
+        '{brand} helped us close a {type} in {loc} and honestly the experience was very straightforward.',
+        'Had been looking for a {type} in {loc} for months before someone suggested {brand}.',
+        'We finalised a {type} in {loc} through {brand} and are genuinely happy with how it went.',
+        'Bought a {type} in {loc} with {brand} after seeing quite a few options with them.',
+        'Recently completed the purchase of a {type} in {loc} with {brand}.'
+      ],
+      closers: [
+        'Would recommend them to anyone looking to buy in {loc}.',
+        'If you are looking for property in {loc}, worth speaking to them first.',
+        'Good experience overall, thank you {agent}.',
+        'Genuinely helpful property dealers in Bhiwadi.',
+        'Happy with the service and would go back to them for our next purchase.',
+        'Recommended if you are searching anywhere around {loc}.',
+        'Thanks {agent} for making it this easy.'
+      ],
+      benefits: {
+        paperwork: ['The registry and paperwork was handled end to end, which saved us a lot of running around.',
+          'They took care of the entire registry process, so we barely had to visit any office ourselves.',
+          'All the documentation and registry formalities were managed by their team.'],
+        price: ['They negotiated the price down more than we thought was possible.',
+          'The rate we finally closed at was better than anything else we were quoted.',
+          'They pushed hard on the price for us instead of just closing the deal quickly.'],
+        legal: ['Every document was checked properly before we paid anything, which gave us real peace of mind.',
+          'They verified the title and approvals first and explained what each paper actually meant.',
+          'The legal checks were done thoroughly before we committed any money.'],
+        fast: ['From the first site visit to registry it was done in a few weeks.',
+          'Everything moved fast without ever feeling rushed.',
+          'The whole thing closed much quicker than we had planned for.'],
+        transparent: ['There were no hidden charges anywhere; whatever was told at the start is what we paid.',
+          'Pricing was clear from day one, no surprise costs at the end.',
+          'They were upfront about every cost including registry and brokerage.'],
+        loan: ['They also helped with the home loan paperwork and coordinated with the bank.',
+          'The loan process was coordinated by their team, which took a big load off us.',
+          'They arranged the bank side of things along with the property.'],
+        options: ['They only showed us options that actually fit our budget instead of wasting our time.',
+          'There was no pressure at any point; they let us take our own decision.',
+          'They were honest about which properties were not worth seeing, which saved us weeks.'],
+        support: ['Even after the registry they helped with possession and the mutation work.',
+          'They stayed available after the deal was done for the remaining formalities.',
+          'Follow-up after the sale was just as good as before it.'],
+        area: ['Their knowledge of the area was really useful; they told us honestly which pockets to avoid.',
+          'They know {loc} well and explained the pros and cons of each society honestly.',
+          'They gave us a very realistic picture of what {loc} is like to actually live in.'],
+        responsive: ['Whenever we called or messaged, we got a reply the same day.',
+          'They were reachable on WhatsApp throughout and answered every small doubt.',
+          'Every question we had was answered patiently, however basic it was.']
+      }
+    },
+    hinglish: {
+      openers: [
+        '{brand} se humne {loc} mein {type} liya aur poora process kaafi smooth raha.',
+        'Humein {loc} mein {type} dhundhne mein {brand} ne bahut help ki.',
+        '{loc} mein {type} lene ke liye kaafi jagah dekhi, phir {brand} se baat hui.',
+        'Recently {brand} ke through {loc} mein ek {type} finalise kiya.',
+        'Humne {loc} mein {type} {brand} se liya hai aur experience acha raha.',
+        '{brand} ki help se {loc} mein apna {type} mil gaya.'
+      ],
+      closers: [
+        '{loc} mein property dhundh rahe ho to inse zaroor baat karna.',
+        'Recommend karunga, especially agar {loc} area dekh rahe ho.',
+        'Overall acha experience raha, thank you {agent}.',
+        'Bhiwadi mein property ke liye achi team hai.',
+        'Aage bhi zarurat padi to inhi se lenge.',
+        'Thanks {agent}, sab kuch aasan kar diya aapne.'
+      ],
+      benefits: {
+        paperwork: ['Registry aur paperwork ka pura kaam inhone khud sambhala, humein bhaag-daud nahi karni padi.',
+          'Saare documents aur registry ka process inki team ne handle kiya.'],
+        price: ['Rate bhi humare budget mein negotiate karwa diya.',
+          'Jo final price laga wo baaki jagah se kaafi behtar tha.'],
+        legal: ['Paise dene se pehle saare papers check karwaye, isse bharosa ban gaya.',
+          'Title aur approvals pehle verify kiye aur har paper samjhaya bhi.'],
+        fast: ['Site visit se registry tak sab kuch kuch hi hafton mein ho gaya.',
+          'Kaam jaldi hua par kahin bhi jaldbaazi feel nahi hui.'],
+        transparent: ['Koi hidden charge nahi tha, jo shuru mein bataya wahi final laga.',
+          'Har cost pehle se clear thi, end mein koi surprise nahi.'],
+        loan: ['Home loan ki file aur bank ka kaam bhi inhone karwa diya.',
+          'Loan process mein bhi puri help ki, bank se khud coordinate kiya.'],
+        options: ['Sirf wahi property dikhayi jo budget mein thi, time waste nahi kiya.',
+          'Kisi bhi tarah ka pressure nahi dala, decision humara hi raha.'],
+        support: ['Registry ke baad possession aur mutation mein bhi help ki.',
+          'Deal ke baad bhi baaki formalities ke liye available rahe.'],
+        area: ['{loc} ka area inhe ache se pata hai, kaunsi jagah lena sahi hai ye saaf bataya.',
+          'Har society ke pros aur cons honestly bataye.'],
+        responsive: ['Jab bhi call ya message kiya, usi din reply mila.',
+          'WhatsApp par hamesha available rahe aur chhoti se chhoti baat samjhai.']
+      }
+    },
+    hi: {
+      openers: [
+        'हमने {brand} के माध्यम से {loc} में {type} लिया और पूरी प्रक्रिया बहुत आसान रही।',
+        '{loc} में {type} खोजने में {brand} ने काफी मदद की।',
+        'काफी समय से {loc} में {type} देख रहे थे, फिर {brand} से बात हुई।',
+        'हाल ही में {brand} के ज़रिए {loc} में एक {type} फाइनल किया।',
+        '{brand} की मदद से {loc} में हमें अपना {type} मिल गया।'
+      ],
+      closers: [
+        'अगर आप {loc} में प्रॉपर्टी देख रहे हैं तो इनसे ज़रूर बात करें।',
+        'भिवाड़ी में प्रॉपर्टी के लिए भरोसेमंद टीम है।',
+        'कुल मिलाकर अच्छा अनुभव रहा, धन्यवाद {agent}।',
+        'आगे भी ज़रूरत पड़ी तो इन्हीं से लेंगे।',
+        '{loc} के आसपास खोज रहे लोगों को सुझाव दूंगा।'
+      ],
+      benefits: {
+        paperwork: ['रजिस्ट्री और कागज़ी कार्यवाही पूरी इनकी टीम ने संभाली, हमें दौड़-भाग नहीं करनी पड़ी।',
+          'सारे दस्तावेज़ और रजिस्ट्री का काम इन्होंने खुद कराया।'],
+        price: ['रेट भी हमारे बजट में नेगोशिएट करा दिया।',
+          'जो अंतिम कीमत तय हुई वह बाकी जगहों से बेहतर थी।'],
+        legal: ['पैसे देने से पहले सारे कागज़ जांचे गए, जिससे भरोसा बना।',
+          'टाइटल और अप्रूवल पहले जांचे और हर दस्तावेज़ समझाया भी।'],
+        fast: ['साइट विज़िट से रजिस्ट्री तक सब कुछ कुछ ही हफ्तों में हो गया।',
+          'काम तेज़ी से हुआ लेकिन कहीं भी जल्दबाज़ी नहीं लगी।'],
+        transparent: ['कोई छिपा हुआ चार्ज नहीं था, जो शुरू में बताया वही लगा।',
+          'हर खर्च पहले से साफ था, अंत में कोई सरप्राइज़ नहीं।'],
+        loan: ['होम लोन की फाइल और बैंक का काम भी इन्होंने करा दिया।',
+          'लोन प्रक्रिया में भी पूरी मदद की और बैंक से खुद समन्वय किया।'],
+        options: ['सिर्फ वही प्रॉपर्टी दिखाई जो बजट में थी, समय बर्बाद नहीं किया।',
+          'किसी तरह का दबाव नहीं डाला, निर्णय हमारा ही रहा।'],
+        support: ['रजिस्ट्री के बाद पज़ेशन और म्यूटेशन में भी मदद की।',
+          'सौदे के बाद भी बाकी औपचारिकताओं के लिए उपलब्ध रहे।'],
+        area: ['{loc} का इलाका इन्हें अच्छे से पता है, कहां लेना सही है यह साफ बताया।',
+          'हर सोसाइटी के फायदे और कमियां ईमानदारी से बताईं।'],
+        responsive: ['जब भी कॉल या मैसेज किया, उसी दिन जवाब मिला।',
+          'व्हाट्सएप पर हमेशा उपलब्ध रहे और हर छोटी बात समझाई।']
+      }
+    }
+  };
+
+  // The wrapper message that actually goes to the buyer.
+  var ASK = {
+    en: {
+      intro: 'Hi {name}, it was a pleasure helping you with the {type} in {loc}!',
+      body: 'If you have 60 seconds, a quick Google review would mean a lot to our small team:\n{link}\n\nI know you are busy settling in, so I have drafted a couple of options based on our work together. Feel free to copy one, change it however you like, or write your own — whatever feels right to you.',
+      outro: 'Thank you again, and do call me any time you need anything.',
+      question: 'Hi {name}, it was a pleasure helping you with the {type} in {loc}!\n\nIf you have a minute, a Google review would really help our small team:\n{link}\n\nNo need to think about what to write — answering these three in your own words is perfect:\n1. What did you buy and in which area?\n2. What was the most helpful part of working with us?\n3. Would you suggest us to someone else looking there?\n\nThank you again!'
+    },
+    hinglish: {
+      intro: 'Hi {name}, aapke {loc} wale {type} mein help karke acha laga!',
+      body: 'Agar 60 second mile to ek chhota sa Google review humari choti si team ke liye bahut matter karta hai:\n{link}\n\nAap abhi shift hone mein busy honge, isliye humne 2 option likh diye hain. Inme se koi copy kar lijiye, apne hisaab se badal lijiye, ya apne shabdon mein likh dijiye — jaisa aapko theek lage.',
+      outro: 'Thank you, aur kabhi bhi kuch bhi zarurat ho to call kar lijiyega.',
+      question: 'Hi {name}, aapke {loc} wale {type} mein help karke acha laga!\n\nAgar ek minute mile to Google review humari team ke liye bahut helpful hoga:\n{link}\n\nSochne ki zarurat nahi, bas apne shabdon mein in teen baaton ka jawab likh dijiye:\n1. Kya liya aur kis area mein?\n2. Humare saath kaam karne mein sabse acha kya laga?\n3. Kya kisi aur ko recommend karenge?\n\nThank you!'
+    },
+    hi: {
+      intro: 'नमस्ते {name}, {loc} में आपके {type} में मदद करके अच्छा लगा!',
+      body: 'अगर एक मिनट मिले तो एक छोटा सा गूगल रिव्यू हमारी छोटी टीम के लिए बहुत मायने रखता है:\n{link}\n\nआप अभी शिफ्टिंग में व्यस्त होंगे, इसलिए हमने दो विकल्प लिख दिए हैं। इनमें से कोई कॉपी कर लीजिए, अपने हिसाब से बदल लीजिए, या अपने शब्दों में लिख दीजिए — जैसा आपको ठीक लगे।',
+      outro: 'धन्यवाद, और कभी भी कोई ज़रूरत हो तो कॉल कर लीजिएगा।',
+      question: 'नमस्ते {name}, {loc} में आपके {type} में मदद करके अच्छा लगा!\n\nअगर एक मिनट मिले तो गूगल रिव्यू हमारी टीम के लिए बहुत मददगार होगा:\n{link}\n\nसोचने की ज़रूरत नहीं, बस अपने शब्दों में इन तीन बातों का जवाब लिख दीजिए:\n1. क्या लिया और किस इलाके में?\n2. हमारे साथ काम करने में सबसे अच्छा क्या लगा?\n3. क्या किसी और को सुझाएंगे?\n\nधन्यवाद!'
+    }
+  };
+
+  // ── Helpers ─────────────────────────────────────────────────────────────
+  // Seeded PRNG: one press of Generate stays internally consistent across the three
+  // drafts, while Regenerate produces a genuinely different combination.
+  function rng(seed) {
+    var s = seed >>> 0;
+    return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+  }
+  function shuffled(arr, r) {
+    var a = arr.slice(), i, j, t;
+    for (i = a.length - 1; i > 0; i--) { j = Math.floor(r() * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function fill(s, v) {
+    return String(s).replace(/\{(\w+)\}/g, function (m, k) { return v[k] == null ? '' : v[k]; })
+      .replace(/\s{2,}/g, ' ').replace(/\s+([.,!।])/g, '$1').trim();
+  }
+  // Word-set overlap, used both between the three drafts and against every review already
+  // sent — two reviews sharing most of their words look coordinated to Google.
+  function tokens(s) {
+    var out = {}, parts = String(s).toLowerCase().replace(/[^\wऀ-ॿ\s]/g, ' ').split(/\s+/);
+    for (var i = 0; i < parts.length; i++) if (parts[i].length > 3) out[parts[i]] = 1;
+    return out;
+  }
+  function similarity(a, b) {
+    var A = tokens(a), B = tokens(b), inter = 0, k, na = 0, nb = 0;
+    for (k in A) { na++; if (B[k]) inter++; }
+    for (k in B) nb++;
+    if (!na || !nb) return 0;
+    return inter / (na + nb - inter);
+  }
+  function loadLog() { try { return JSON.parse(localStorage.getItem(LOG_KEY) || '[]'); } catch (e) { return []; } }
+  function saveLog(l) { try { localStorage.setItem(LOG_KEY, JSON.stringify(l)); } catch (e) {} }
+  function toast(msg) {
+    var t = $('toast'); t.textContent = msg; t.style.display = 'block';
+    setTimeout(function () { t.style.display = 'none'; }, 1500);
+  }
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast('Copied ✅'); });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); document.body.removeChild(ta); toast('Copied ✅');
+    }
+  }
+
+  // ── Build the static bits of the form ───────────────────────────────────
+  function options(listId, values) {
+    var dl = $(listId);
+    values.forEach(function (v) { var o = document.createElement('option'); o.value = v; dl.appendChild(o); });
+  }
+  options('loc-list', LOCALITIES);
+  options('type-list', TYPES);
+  BENEFITS.forEach(function (b) {
+    var l = document.createElement('label');
+    l.className = 'chip';
+    var cb = document.createElement('input');
+    cb.type = 'checkbox'; cb.className = 'f-benefit'; cb.value = b[0];
+    cb.addEventListener('change', function () { l.className = cb.checked ? 'chip on' : 'chip'; });
+    var sp = document.createElement('span');
+    sp.textContent = b[1];
+    l.appendChild(cb); l.appendChild(sp);
+    $('benefit-chips').appendChild(l);
+  });
+  $('link-echo').textContent = REVIEW_LINK;
+
+  // ── Generation ──────────────────────────────────────────────────────────
+  var state = null;
+
+  function generate(seed) {
+    var lang = $('f-lang').value, bank = BANK[lang];
+    var chosen = [].slice.call(document.querySelectorAll('.f-benefit:checked')).map(function (c) { return c.value; });
+    var vars = {
+      brand: BRAND,
+      type: $('f-type').value.trim(),
+      loc: $('f-loc').value.trim(),
+      agent: $('f-agent').value.trim() || (lang === 'hi' ? 'टीम' : 'team')
+    };
+    var quote = $('f-quote').value.trim();
+    var r = rng(seed);
+    var openers = shuffled(bank.openers, r), closers = shuffled(bank.closers, r);
+    var pools = {};
+    chosen.forEach(function (k) { pools[k] = shuffled(bank.benefits[k] || [], r); });
+
+    // 3, 4, 3 sentences — varied length reads more human than three drafts of one shape.
+    var shapes = [1, 2, 1], drafts = [], i, b;
+    for (i = 0; i < 3; i++) {
+      var parts = [fill(openers[i % openers.length], vars)];
+      var n = Math.min(shapes[i], chosen.length);
+      for (b = 0; b < n; b++) {
+        var key = chosen[(i + b) % chosen.length], pool = pools[key];
+        if (pool && pool.length) parts.push(fill(pool[i % pool.length], vars));
+      }
+      // The client's own line goes into one draft only — it is the single most authentic
+      // sentence available and repeating it across all three would waste it.
+      if (quote && i === 1) parts.push(quote.replace(/^["']|["']$/g, ''));
+      parts.push(fill(closers[i % closers.length], vars));
+      drafts.push(parts.join(' '));
+    }
+    return { vars: vars, drafts: drafts, lang: lang, benefits: chosen };
+  }
+
+  function checkDraft(text, vars, siblings) {
+    var words = text.trim().split(/\s+/).length;
+    var log = loadLog(), worstPast = 0, worstName = '';
+    log.forEach(function (e) {
+      (e.drafts || []).forEach(function (d) {
+        var s = similarity(text, d);
+        if (s > worstPast) { worstPast = s; worstName = e.name || 'a past client'; }
+      });
+    });
+    var worstSib = 0;
+    siblings.forEach(function (s) { var v = similarity(text, s); if (v > worstSib) worstSib = v; });
+    var lc = text.toLowerCase();
+    var locKey = vars.loc.toLowerCase().split(',')[0].trim();
+    var hasLoc = locKey && lc.indexOf(locKey) !== -1;
+    var hasType = vars.type && lc.indexOf(vars.type.toLowerCase()) !== -1;
+    return [
+      { ok: words >= 22 && words <= 90, label: words + ' words' + (words > 90 ? ' (long)' : words < 22 ? ' (thin)' : '') },
+      { ok: !!hasLoc, label: hasLoc ? 'locality named' : 'locality missing' },
+      { ok: !!hasType, label: hasType ? 'property type named' : 'property type missing' },
+      { ok: worstSib < 0.45, label: 'vs other drafts ' + Math.round(worstSib * 100) + '%' },
+      { ok: worstPast < 0.45, label: worstPast < 0.05 ? 'nothing like past reviews' : 'vs ' + worstName + ' ' + Math.round(worstPast * 100) + '%' }
+    ];
+  }
+
+  function renderDrafts() {
+    var box = $('drafts');
+    box.textContent = '';
+    state.drafts.forEach(function (text, i) {
+      var card = document.createElement('div');
+      card.className = 'card draft';
+
+      var head = document.createElement('div');
+      head.className = 'draft-head';
+      var title = document.createElement('strong');
+      title.textContent = 'Option ' + (i + 1);
+      var right = document.createElement('div');
+      right.className = 'actions';
+
+      var inc = document.createElement('label');
+      inc.className = i < 2 ? 'chip on' : 'chip';
+      var cb = document.createElement('input');
+      cb.type = 'checkbox'; cb.className = 'f-include'; cb.checked = i < 2;
+      cb.addEventListener('change', function () { inc.className = cb.checked ? 'chip on' : 'chip'; buildAsk(); });
+      var cbTxt = document.createElement('span');
+      cbTxt.textContent = 'Send this one';
+      inc.appendChild(cb); inc.appendChild(cbTxt);
+
+      var copy = document.createElement('button');
+      copy.type = 'button'; copy.className = 'btn btn-sm'; copy.textContent = 'Copy';
+      right.appendChild(inc); right.appendChild(copy);
+      head.appendChild(title); head.appendChild(right);
+
+      var ta = document.createElement('textarea');
+      ta.rows = 4; ta.value = text;
+
+      var checks = document.createElement('div');
+      checks.className = 'checks';
+
+      function refresh() {
+        state.drafts[i] = ta.value;
+        checks.textContent = '';
+        var others = state.drafts.filter(function (_, j) { return j !== i; });
+        checkDraft(ta.value, state.vars, others).forEach(function (c) {
+          var s = document.createElement('span');
+          s.className = c.ok ? 'ok' : 'warn';
+          s.textContent = (c.ok ? '✓ ' : '! ') + c.label;
+          checks.appendChild(s);
+        });
+        buildAsk();
+      }
+      ta.addEventListener('input', refresh);
+      copy.addEventListener('click', function () { copyText(ta.value); });
+
+      card.appendChild(head); card.appendChild(ta); card.appendChild(checks);
+      box.appendChild(card);
+      refresh();
+    });
+  }
+
+  function buildAsk(mode) {
+    if (!state) return;
+    var t = ASK[state.lang];
+    var name = $('f-name').value.trim() || (state.lang === 'hi' ? 'जी' : 'there');
+    var v = { name: name, type: state.vars.type, loc: state.vars.loc, link: REVIEW_LINK };
+
+    if (mode === 'question') {
+      $('ask-text').value = fill(t.question, v);
+    } else {
+      var chosen = [];
+      var cards = document.querySelectorAll('#drafts .draft');
+      for (var i = 0; i < cards.length; i++) {
+        if (cards[i].querySelector('.f-include').checked) chosen.push(state.drafts[i]);
+      }
+      var opts = chosen.map(function (d, i) { return 'Option ' + (i + 1) + ':\n' + d; }).join('\n\n');
+      $('ask-text').value = [fill(t.intro, v), fill(t.body, v), opts, t.outro]
+        .filter(function (x) { return x; }).join('\n\n');
+    }
+    var phone = $('f-phone').value.replace(/\D/g, '');
+    var to = phone.length === 10 ? '91' + phone : phone;
+    $('wa-link').href = 'https://wa.me/' + to + '?text=' + encodeURIComponent($('ask-text').value);
+  }
+
+  // ── Log ─────────────────────────────────────────────────────────────────
+  function renderLog() {
+    var log = loadLog(), out = $('log-out');
+    out.textContent = '';
+    if (!log.length) {
+      var p = document.createElement('p');
+      p.className = 'hint'; p.style.margin = '0';
+      p.textContent = 'Nothing logged yet.';
+      out.appendChild(p);
+      return;
+    }
+    var table = document.createElement('table');
+    var head = document.createElement('tr');
+    ['Date', 'Client', 'Locality', 'Type', ''].forEach(function (h) {
+      var th = document.createElement('th'); th.textContent = h; head.appendChild(th);
+    });
+    table.appendChild(head);
+    log.slice().reverse().forEach(function (e, revIdx) {
+      var tr = document.createElement('tr');
+      [e.date, e.name, e.loc, e.type].forEach(function (val) {
+        var td = document.createElement('td'); td.textContent = val || '—'; tr.appendChild(td);
+      });
+      var td = document.createElement('td');
+      var del = document.createElement('button');
+      del.type = 'button'; del.className = 'btn btn-sm'; del.textContent = 'Remove';
+      del.addEventListener('click', function () {
+        var l = loadLog();
+        l.splice(l.length - 1 - revIdx, 1);
+        saveLog(l); renderLog();
+      });
+      td.appendChild(del); tr.appendChild(td);
+      table.appendChild(tr);
+    });
+    out.appendChild(table);
+  }
+
+  // ── Wiring ──────────────────────────────────────────────────────────────
+  function run(seed) {
+    var missing = [];
+    if (!$('f-loc').value.trim()) missing.push('locality');
+    if (!$('f-type').value.trim()) missing.push('property type');
+    if (!document.querySelectorAll('.f-benefit:checked').length) missing.push('at least one benefit');
+    if (!$('f-real').checked) missing.push('the confirmation tick');
+    if (missing.length) { $('gen-err').textContent = 'Still needed: ' + missing.join(', ') + '.'; return; }
+    $('gen-err').textContent = '';
+    state = generate(seed);
+    renderDrafts();
+    $('ask-card').hidden = false;
+    $('btn-regen').hidden = false;
+    buildAsk();
+  }
+
+  $('btn-gen').addEventListener('click', function () { run(Date.now()); });
+  $('btn-regen').addEventListener('click', function () { run(Math.floor(Math.random() * 1e9)); });
+  $('btn-question').addEventListener('click', function () { buildAsk('question'); });
+  $('f-name').addEventListener('input', function () { buildAsk(); });
+  $('f-phone').addEventListener('input', function () { buildAsk(); });
+
+  [].slice.call(document.querySelectorAll('[data-copy]')).forEach(function (btn) {
+    btn.addEventListener('click', function () { copyText($(btn.getAttribute('data-copy')).value); });
+  });
+
+  $('btn-log').addEventListener('click', function () {
+    if (!state) return;
+    var log = loadLog();
+    log.push({
+      date: new Date().toISOString().slice(0, 10),
+      name: $('f-name').value.trim(),
+      phone: $('f-phone').value.trim(),
+      loc: state.vars.loc,
+      type: state.vars.type,
+      benefits: state.benefits.join('|'),
+      drafts: state.drafts
+    });
+    saveLog(log); renderLog(); toast('Logged ✅');
+  });
+
+  $('btn-csv').addEventListener('click', function () {
+    var log = loadLog();
+    if (!log.length) return;
+    var q = function (s) { return '"' + String(s == null ? '' : s).replace(/"/g, '""') + '"'; };
+    var rows = [['Date', 'Client', 'Phone', 'Locality', 'Property type', 'Benefits', 'Drafts sent']];
+    log.forEach(function (e) {
+      rows.push([e.date, e.name, e.phone, e.loc, e.type, e.benefits, (e.drafts || []).join(' ||| ')]);
+    });
+    var csv = rows.map(function (r) { return r.map(q).join(','); }).join('\r\n');
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' }));
+    a.download = 'review-requests-' + new Date().toISOString().slice(0, 10) + '.csv';
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+  });
+
+  $('btn-clear').addEventListener('click', function () {
+    if (confirm('Clear the entire sent log? The duplicate check depends on it.')) {
+      localStorage.removeItem(LOG_KEY);
+      renderLog();
+    }
+  });
+
+  renderLog();
+})();
+</script>
+</body>
+</html>
