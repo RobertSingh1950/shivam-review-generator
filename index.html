@@ -66,6 +66,12 @@
   th { color: #d9a441; }
   details { margin-top: 12px; }
   summary { cursor: pointer; font-size: 13px; color: #35d6f4; font-weight: 600; }
+  .kw { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 14px; }
+  .kw span { border: 1px solid #333a48; border-radius: 6px; padding: 3px 9px; font-size: 11.5px; color: #5d6675; }
+  .kw span.hit { color: #35d6f4; border-color: #23404c; background: #10202a; }
+  .kw-group { font-size: 12px; color: #d9a441; font-weight: 700; margin-top: 10px; }
+  .kw-score { font-size: 13px; color: #9aa3b2; margin-bottom: 4px; }
+  .kw-score b { color: #e8eaf0; }
   .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #2ea86f;
            color: #04120a; padding: 10px 18px; border-radius: 8px; font-weight: 700; display: none; z-index: 9; max-width: 90%; text-align: center; }
 </style>
@@ -150,6 +156,18 @@
   </p>
 </div>
 
+<!-- 4 · keyword coverage -------------------------------------------------- -->
+<div class="card">
+  <div class="step">Phrase coverage across all reviews</div>
+  <p class="hint">
+    These are the phrases Google can lift out of a review and show as a bolded justification
+    in the Map Pack. They work by being spread <b>across</b> reviews. One review naming ten of
+    them reads like an advert, so the tool aims at the missing ones a few at a time. Counted
+    from everything you have sent plus any existing reviews you pasted in.
+  </p>
+  <div id="coverage"></div>
+</div>
+
 <!-- 4 · memory ----------------------------------------------------------- -->
 <div class="card">
   <div class="step">3 · Sent log &amp; memory</div>
@@ -231,10 +249,91 @@
 
   // The benefit is what Google lifts out as a bolded justification, so each one is a
   // distinct checkable thing we did, not a mood.
+
+  // The 50 phrases we want Google to be able to lift out of the review corpus as bolded
+  // justifications. They are spread ACROSS reviews, never stuffed into one: a single
+  // review naming ten of these reads like an advert. The tracker below shows which are
+  // still missing so the next few clients can be steered at them.
+  var KEYWORDS = [
+    ['Trust, process & brand', [
+      ['Honest dealer', 'honest dealer|imaandar|ईमानदार'],
+      ['Transparent pricing', 'transparent pricing|transparent|पारदर्शी'],
+      ['Easy documents', 'documents were easy|document ka kaam aasan|दस्तावेज़ का काम आसान'],
+      ['Hassle-free registry', 'hassle free|hassle-free|परेशानी रहित'],
+      ['RERA verified', 'rera'],
+      ['Clear paperwork', 'clear paperwork|paperwork was handled|kagaz aaj tak sahi'],
+      ['No hidden charges', 'no hidden charge|hidden charges|koi hidden charge|छिपा'],
+      ['Smooth process', 'smooth process|process was smooth|smooth raha'],
+      ['Reliable broker', 'reliable broker|bharosemand|भरोसेमंद'],
+      ['Fast possession', 'possession was fast|possession jaldi|पज़ेशन जल्दी']
+    ]],
+    ['Property types & features', [
+      ['1 BHK', '1\s*bhk'],
+      ['2 BHK', '2\s*bhk'],
+      ['3 BHK', '3\s*bhk'],
+      ['Ready to move', 'ready to move|ready-to-move|रेडी टू मूव'],
+      ['Under construction', 'under construction|निर्माणाधीन'],
+      ['Industrial plot', 'industrial plot|औद्योगिक प्लॉट'],
+      ['RIICO land', 'riico|रीको'],
+      ['Factory shed', 'factory shed|फैक्ट्री शेड'],
+      ['Gated society', 'gated society|गेटेड सोसाइटी'],
+      ['Luxury villa', 'luxury villa|villa']
+    ]],
+    ['Location & connectivity', [
+      ['Bhiwadi', 'bhiwadi|भिवाड़ी'],
+      ['Alwar Bypass Road', 'alwar bypass'],
+      ['Tapukara', 'tapukara|टपूकड़ा'],
+      ['Khushkhera', 'khushkhera|खुशखेरा'],
+      ['Chopanki', 'chopanki|चोपांकी'],
+      ['Near highway', 'highway|हाईवे'],
+      ['Prime location', 'prime location|प्राइम लोकेशन'],
+      ['Easy commute', 'commute|aana jaana aasan|आना जाना आसान'],
+      ['Near NCR', 'ncr|gurgaon|गुड़गांव|एनसीआर'],
+      ['Industrial area', 'industrial area|औद्योगिक']
+    ]],
+    ['Lifestyle, family & amenities', [
+      ['Family-focused', 'family type|family society|फैमिली टाइप'],
+      ['Safe society', 'safe society|society safe|सुरक्षित'],
+      ['Great amenities', 'amenities|सुविधाएं'],
+      ['Near schools', 'school|स्कूल'],
+      ['Kids play area', 'play area|park inside|खेलने की जगह'],
+      ['Good security', 'security|सुरक्षा'],
+      ['Peaceful environment', 'peaceful|quiet|shaant|शांत'],
+      ['Park facing', 'park facing|park inside'],
+      ['Well-maintained', 'well maintained|well-maintained|मेंटेन'],
+      ['Spacious rooms', 'spacious|rooms are bigger|कमरे बड़े']
+    ]],
+    ['Investment & financial', [
+      ['High ROI', 'roi|return'],
+      ['Good rental income', 'rental income|rent has been|kiraya|किराया'],
+      ['Affordable budget', 'affordable|budget'],
+      ['Best price', 'best price|better than anything else we were quoted|best mila'],
+      ['Under 30 lakhs', '30 lakh|तीस लाख'],
+      ['Easy bank loan', 'bank loan|home loan|लोन'],
+      ['NRI investment', 'nri'],
+      ['Property appreciation', 'appreciated|rate has gone up|rate tab se badh|रेट तब से बढ़'],
+      ['Value for money', 'value for money'],
+      ['High resale value', 'resale value|resale demand']
+    ]]
+  ];
+
   var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  // Grouped only for readability on screen. "What we did" is the service; "what they got"
+  // is the property and the life around it, which is where phrases like family society,
+  // near school and possession on time come from — the ones Google bolds as justifications.
+  var GROUPS = [
+    ['What we did for them', ['paperwork', 'price', 'legal', 'fast', 'transparent', 'loan', 'options', 'support', 'area', 'responsive', 'outstation']],
+    ['What they got', ['possession', 'locality', 'family', 'investment', 'industrial', 'hindsight']]
+  ];
   var BENEFITS = [
     // Only true once time has passed, so this one is offered for older deals only.
     ['hindsight', 'How it turned out since'],
+    ['possession', 'Possession & handover'],
+    ['locality', 'The locality itself (market, school, roads)'],
+    ['family', 'Family-friendly society'],
+    ['investment', 'Investment / rental returns'],
+    ['outstation', 'Bought from outside Bhiwadi'],
+    ['industrial', 'Industrial plot / RIICO land'],
     ['paperwork', 'Registry / paperwork handled'],
     ['price', 'Negotiated a better price'],
     ['legal', 'Title & document verification'],
@@ -498,6 +597,55 @@
     });
   }
 
+  // ── Phrase coverage ─────────────────────────────────────────────────────
+  // Everything the profile has actually received: sent drafts plus reviews already on
+  // Google. Coverage is measured over that whole corpus, not per review.
+  function corpus() {
+    var out = [];
+    MEM.log.forEach(function (e) { (e.drafts || []).forEach(function (d) { out.push(d); }); });
+    MEM.external.forEach(function (t) { out.push(t); });
+    return out.join(' ').toLowerCase();
+  }
+  function coverageState() {
+    var text = corpus(), state = {};
+    KEYWORDS.forEach(function (g) {
+      g[1].forEach(function (k) {
+        state[k[0]] = new RegExp(k[1], 'i').test(text);
+      });
+    });
+    return state;
+  }
+  function missingPhrases() {
+    var st = coverageState(), out = [];
+    KEYWORDS.forEach(function (g) {
+      g[1].forEach(function (k) { if (!st[k[0]]) out.push(k); });
+    });
+    return out;
+  }
+  // How many still-missing phrases a candidate set of drafts would newly cover. Used to
+  // steer generation, never to force a phrase in: the lines are fixed, so a phrase only
+  // lands if a line that genuinely says it was going to be picked anyway.
+  function newCoverage(drafts) {
+    var text = drafts.join(' ').toLowerCase(), n = 0;
+    missingPhrases().forEach(function (k) { if (new RegExp(k[1], 'i').test(text)) n++; });
+    return n;
+  }
+  function renderCoverage() {
+    var st = coverageState(), box = $('coverage'), done = 0, total = 0, html = '';
+    KEYWORDS.forEach(function (g) {
+      html += '<div class="kw-group">' + g[0] + '</div><div class="kw">';
+      g[1].forEach(function (k) {
+        total++;
+        if (st[k[0]]) done++;
+        html += '<span class="' + (st[k[0]] ? 'hit' : '') + '">' + (st[k[0]] ? '✓ ' : '') + k[0] + '</span>';
+      });
+      html += '</div>';
+    });
+    box.innerHTML = '<p class="kw-score"><b>' + done + ' of ' + total + '</b> phrases covered so far. ' +
+      (done === total ? 'All of them are in the corpus.' :
+        'Missing ones get picked up automatically when a client’s deal genuinely fits.') + '</p>' + html;
+  }
+
   // ── Capacity meter ──────────────────────────────────────────────────────
   function bar(name, left, total) {
     var pct = total ? Math.round((left / total) * 100) : 0;
@@ -621,8 +769,14 @@
       cand.drafts.forEach(function (d, j) {
         cand.drafts.forEach(function (o, k) { if (j !== k) { var s = similarity(d, o); if (s > worst) worst = s; } });
       });
-      if (!best || worst < best.worst) { best = cand; best.worst = worst; }
-      if (worst < SIM_LIMIT) break;
+      cand.worst = worst;
+      cand.gain = newCoverage(cand.drafts);
+      // Prefer a set that is distinct enough AND picks up phrases the profile is missing.
+      // Distinctness wins outright; coverage only breaks the tie.
+      var better = !best || (worst < SIM_LIMIT && best.worst >= SIM_LIMIT) ||
+        (worst < SIM_LIMIT && best.worst < SIM_LIMIT && cand.gain > best.gain) ||
+        (worst >= SIM_LIMIT && best.worst >= SIM_LIMIT && worst < best.worst);
+      if (better) best = cand;
     }
     return best;
   }
@@ -766,6 +920,7 @@
     });
     saveMem();
     renderLog(); renderMeter(); paintChips();
+    renderCoverage();
 
     window.open('https://wa.me/' + to + '?text=' + encodeURIComponent($('ask-text').value), '_blank');
     toast(sentIdx.length ? 'Logged. ' + sentIdx.length + ' draft(s) retired from the bank.' : 'Logged.');
@@ -883,7 +1038,7 @@
       .filter(function (s) { return s.length > 15; });
     if (!raw.length) { toast('Nothing to save'); return; }
     raw.forEach(function (t) { if (MEM.external.indexOf(t) === -1) MEM.external.push(t); });
-    saveMem(); renderLog(); $('f-external').value = '';
+    saveMem(); renderLog(); renderCoverage(); $('f-external').value = '';
     toast(raw.length + ' existing reviews saved');
   });
 
@@ -935,6 +1090,8 @@
       });
       MEM.log.sort(function (a, b) { return (a.date || '') < (b.date || '') ? -1 : 1; });
       saveMem(); renderLog(); renderMeter(); paintChips();
+      renderCoverage();
+    renderCoverage();
       toast('Memory merged');
     };
     fr.readAsText(f);
@@ -963,6 +1120,7 @@
     localStorage.removeItem(OLD_KEY);
     MEM = blankMem();
     saveMem(); renderLog(); renderMeter(); paintChips();
+    renderCoverage();
     toast('Memory cleared');
   });
 
@@ -970,6 +1128,7 @@
   paintChips();
   renderMeter();
   renderLog();
+  renderCoverage();
 })();
 </script>
 </body>

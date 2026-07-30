@@ -92,6 +92,69 @@ window.BANK = {
       'If you are buying in {loc}, they can be trusted.'
     ],
     benefits: {
+      industrial: [
+        'We took an industrial plot in the RIICO area and the allotment process was explained properly.',
+        'They knew which RIICO industrial area suited our unit size and budget.',
+        'RIICO land papers are a different game and they knew exactly what to check.',
+        'They arranged a factory shed on rent first, and we bought the following year.',
+        'Transfer and lease formalities for the industrial plot were handled by them.',
+        'For industrial property in this belt they are the people to talk to.'
+      ],
+      possession: [
+        'Possession was handed over on the date they had committed.',
+        'We got the keys without any of the delays we had heard about from others.',
+        'They followed up with the builder till the possession letter came through.',
+        'The flat was handed over in the same condition we were shown. Nothing changed at the last minute.',
+        'They came along at handover and checked the unit with us.',
+        'Possession papers and the society formalities were completed with their help.',
+        'Possession was fast, quicker than the project next door.',
+        'The rooms are spacious, bigger than anything else we saw in this budget.'
+      ],
+      investment: [
+        'We bought this purely as an investment and the rent has been steady since.',
+        'They were clear about which projects rent out easily and which do not.',
+        'They told us the realistic return instead of promising double money in three years.',
+        'This is our second property through them. First one to live in, this one for investment.',
+        'They told us to wait for the right unit rather than put money in the first thing available.',
+        'Resale demand in this pocket is exactly what they said it would be.',
+        'The ROI has been good and the rental income covers most of the EMI.',
+        'We wanted something affordable, under 30 lakhs, and they found it without pushing us higher.',
+        'They got us the best price in that project and the bank loan was easy.',
+        'I am an NRI and invested from abroad. Everything here was handled by them.',
+        'The property has appreciated well since, and resale value in this project is high.'
+      ],
+      locality: [
+        'Market and school are both within walking distance, which is what we wanted.',
+        'Roads and water supply in this pocket are much better than where we stayed before.',
+        'The society is quiet and the security at the gate is proper.',
+        'The highway is close, so going to Gurgaon is not a problem.',
+        'There is a park inside the society and the kids use it every evening.',
+        'Daily needs, chemist and a decent hospital are all nearby.',
+        'Prime location, close to the highway, so the commute towards NCR is easy.',
+        'It is a gated society, which was our main condition.',
+        'Peaceful environment, not noisy like the main road side.',
+        'We got a park facing unit, which they specially looked out for.',
+        'The society is well maintained and the amenities actually work, not just in the brochure.'
+      ],
+      family: [
+        'We wanted a family type society and this is exactly that.',
+        'My parents stay with us, and the ground floor unit they suggested has worked out well.',
+        'They understood we needed something near a school and showed us accordingly.',
+        'Neighbours are decent families, which matters more than anything when you have children.',
+        'My wife had a long list of requirements and they did not stop till all of it was covered.',
+        'It is our first home as a family and they treated it that way.',
+        'Safe society and the security is proper at all hours.',
+        'There is a kids play area inside, my children are there every evening.',
+        'Schools are close by, which was our first condition.'
+      ],
+      outstation: [
+        'We are in Gurgaon and could not visit often, so they sent videos of every property.',
+        'Most of it was done over WhatsApp because we do not stay in Bhiwadi.',
+        'I am posted in another city and they managed everything with just two visits from me.',
+        'They did a video walkthrough before we came down for the final visit.',
+        'Coming from outside, we had no idea of the rates here. They were straight with us about it.',
+        'They put everything on one day so we did not have to make trip after trip.'
+      ],
       hindsight: [
         'Rent came exactly in the range they had told us.',
         'The area has developed the way they said it would.',
@@ -108,7 +171,9 @@ window.BANK = {
         'All documentation was managed by their team.',
         'Paperwork was the part I was worried about. They handled every bit of it.',
         'From agreement to registry, every paper was prepared by them.',
-        'Registry day was fully arranged by them and finished in one visit.'
+        'Registry day was fully arranged by them and finished in one visit.',
+        'Documents were easy and the registry was hassle free.',
+        'Registration was a smooth process from booking to handover of papers.'
       ],
       price: [
         'They got the price down more than I thought was possible.',
@@ -124,7 +189,9 @@ window.BANK = {
         'Legal checking was done properly before we put in any money.',
         'One property had unclear papers and they told us straight away to leave it.',
         'Title and mutation were both confirmed before the token amount.',
-        'They showed us the full chain of documents and explained it in simple language.'
+        'They showed us the full chain of documents and explained it in simple language.',
+        'They are RERA registered and showed us the certificate without us even asking.',
+        'Clear paperwork throughout. Nothing was left vague or verbal.'
       ],
       fast: [
         'From the first site visit to registry it took about three weeks.',
@@ -140,7 +207,9 @@ window.BANK = {
         'They were upfront about every cost including registry and brokerage.',
         'Brokerage was told at the beginning and it did not change later.',
         'Every rupee was explained before we paid it.',
-        'Nothing extra came up at the end, which is rare here.'
+        'Nothing extra came up at the end, which is rare here.',
+        'Transparent pricing from the first meeting. No hidden charges later.',
+        'Value for money in this budget is hard to find here, but they managed it.'
       ],
       loan: [
         'They also helped with the home loan file and coordinated with the bank.',
@@ -156,7 +225,10 @@ window.BANK = {
         'They told us which properties were not worth seeing. That saved us weeks.',
         'We were never pushed towards a property just because it suited them.',
         'Everything they showed was within what we said we could spend.',
-        'They told us to wait rather than settle for something wrong.'
+        'They told us to wait rather than settle for something wrong.',
+        'An honest dealer, which is not easy to find in this market.',
+        'We had shortlisted both ready to move and under construction options. They explained the risk in each.',
+        'We were looking at a luxury villa and they showed only the ones actually worth the money.'
       ],
       support: [
         'Even after registry they helped with possession and mutation.',
@@ -172,7 +244,8 @@ window.BANK = {
         'We got a realistic picture of what living in {loc} is actually like.',
         'They told us the truth about water, power and connectivity in {loc} before we decided.',
         'Their reading of which parts of {loc} will hold value was practical.',
-        'They explained how {loc} compares with the nearby areas without overselling.'
+        'They explained how {loc} compares with the nearby areas without overselling.',
+        'We looked around Chopanki and Khushkhera as well. They gave the honest picture of each.'
       ],
       responsive: [
         'Whenever we called or messaged, reply came the same day.',
@@ -180,7 +253,8 @@ window.BANK = {
         'Every question was answered patiently, however basic it was.',
         'Even on a Sunday they responded when we needed something urgently.',
         'Never had to follow up twice for anything.',
-        'Calls were always picked up, which is not common with dealers here.'
+        'Calls were always picked up, which is not common with dealers here.',
+        'A reliable broker who does what he says he will do.'
       ]
     }
   },
@@ -239,6 +313,50 @@ window.BANK = {
       'Thanks {agent}. Ghar mein time acha guzra hai.'
     ],
     benefits: {
+      industrial: [
+        'RIICO area mein industrial plot liya, allotment ka process theek se samjhaya.',
+        'Factory shed pehle rent par dilwaya, baad mein humne khareed liya.',
+        'RIICO land ke kagaz alag hote hain, inhe puri jaankari hai.'
+      ],
+      possession: [
+        'Possession usi date par mila jo inhone boli thi.',
+        'Chaabi milne mein wo delay nahi hua jo doosron ke saath hota hai.',
+        'Builder se follow up karke possession letter inhone hi nikalwaya.',
+        'Handover ke time ye khud saath the aur flat check karaya.',
+        'Possession jaldi mila, saath wale project se bhi pehle.'
+      ],
+      investment: [
+        'Humne ye sirf investment ke liye liya tha aur kiraya tab se regular aa raha hai.',
+        'Kaunse project mein kiraya jaldi lagta hai, ye saaf bataya.',
+        'Teen saal mein paisa double jaisa jhootha vaada nahi kiya, sahi return bataya.',
+        'Ye humari doosri property hai inse. Pehli rehne ke liye, ye investment ke liye.',
+        'ROI acha raha hai, rental income se EMI nikal jati hai.',
+        'Budget 30 lakh ke andar chahiye tha, bina upar dhakele wahi dilwaya.',
+        'Bank loan bhi aasani se ho gaya aur rate bhi best mila.'
+      ],
+      locality: [
+        'Market aur school dono paidal doori par hain, yahi chahiye tha.',
+        'Is pocket mein sadak aur paani pehle wali jagah se kaafi behtar hai.',
+        'Society shaant hai aur gate par security theek hai.',
+        'Highway paas hai to Gurgaon aana jaana easy rehta hai.',
+        'Prime location hai, highway paas hai to NCR aana jaana aasan.',
+        'Gated society chahiye thi, wahi mili.',
+        'Society well maintained hai aur amenities sach mein chalti hain.'
+      ],
+      family: [
+        'Humein family type society chahiye thi aur ye bilkul waisi hai.',
+        'Mummy papa saath rehte hain, inhone ground floor wala unit suggest kiya jo sahi raha.',
+        'School ke paas chahiye tha, us hisaab se hi property dikhayi.',
+        'Aas paas sharif family hain, bachchon ke liye yahi sabse zaruri hai.',
+        'Society safe hai aur security 24 ghante rehti hai.',
+        'Andar kids play area hai, bachche roz shaam ko wahin rehte hain.'
+      ],
+      outstation: [
+        'Hum Gurgaon mein hain, zyada aa nahi paate the, isliye har property ki video bheji.',
+        'Bhiwadi ke bahar rehte hain to zyadatar kaam WhatsApp par hi ho gaya.',
+        'Doosre sheher mein posting hai, sirf do baar aana pada, baaki inhone sambhal liya.',
+        'Bahar se hone ki wajah se rate ka andaza nahi tha. Inhone sach bataya.'
+      ],
       hindsight: [
         'Kiraya bilkul utna hi aaya jitna inhone bataya tha.',
         'Area waise hi develop hua jaise inhone kaha tha.',
@@ -249,7 +367,8 @@ window.BANK = {
         'Registry aur paperwork ka pura kaam inhone sambhala. Humein bhaag-daud nahi karni padi.',
         'Saare document aur registry ka kaam inki team ne kiya.',
         'Agreement se registry tak har kagaz inhone taiyar karaya.',
-        'Registry wale din ka pura intezam inhone kiya. Ek hi visit mein kaam ho gaya.'
+        'Registry wale din ka pura intezam inhone kiya. Ek hi visit mein kaam ho gaya.',
+        'Document ka kaam aasan tha aur registry bilkul hassle free rahi.'
       ],
       price: [
         'Rate bhi budget mein negotiate karwa diya.',
@@ -261,7 +380,8 @@ window.BANK = {
         'Paise dene se pehle saare paper check karaye. Bharosa ban gaya.',
         'Title aur approval pehle verify kiye. Har paper samjhaya bhi.',
         'Ek property ke paper clear nahi the. Inhone seedha mana kar diya.',
-        'Token dene se pehle title aur mutation dono confirm karaye.'
+        'Token dene se pehle title aur mutation dono confirm karaye.',
+        'RERA registered hain, certificate bina maange hi dikha diya.'
       ],
       fast: [
         'Site visit se registry tak sab teen hafte mein ho gaya.',
@@ -273,7 +393,8 @@ window.BANK = {
         'Koi hidden charge nahi. Jo shuru mein bataya wahi laga.',
         'Har cost pehle se clear thi. End mein koi surprise nahi.',
         'Brokerage shuru mein hi bata diya tha. Baad mein badla nahi.',
-        'Har kharcha samjha kar liya. Kuch chupaya nahi.'
+        'Har kharcha samjha kar liya. Kuch chupaya nahi.',
+        'Shuru se transparent pricing thi. Baad mein koi hidden charge nahi.'
       ],
       loan: [
         'Home loan ki file aur bank ka kaam bhi inhone karwaya.',
@@ -285,7 +406,9 @@ window.BANK = {
         'Sirf budget wali property dikhayi. Time waste nahi kiya.',
         'Koi pressure nahi dala. Decision humara hi tha.',
         'Kaunsi property dekhne layak nahi, ye bhi saaf bataya.',
-        'Apne fayde ke liye kisi property ki taraf nahi dhakela.'
+        'Apne fayde ke liye kisi property ki taraf nahi dhakela.',
+        'Imaandar dealer hain, is market mein ye baat badi hai.',
+        'Ready to move aur under construction dono dikhaye, dono ka risk saaf bataya.'
       ],
       support: [
         'Registry ke baad possession aur mutation mein bhi help ki.',
@@ -358,6 +481,50 @@ window.BANK = {
       'धन्यवाद {agent}। घर में समय अच्छा बीता है।'
     ],
     benefits: {
+      industrial: [
+        'रीको एरिया में औद्योगिक प्लॉट लिया, आवंटन की प्रक्रिया ठीक से समझाई।',
+        'फैक्ट्री शेड पहले किराए पर दिलवाया, बाद में हमने खरीद लिया।',
+        'रीको ज़मीन के कागज़ अलग होते हैं, इन्हें पूरी जानकारी है।'
+      ],
+      possession: [
+        'पज़ेशन उसी तारीख को मिला जो इन्होंने बताई थी।',
+        'चाबी मिलने में वह देरी नहीं हुई जो दूसरों के साथ होती है।',
+        'बिल्डर से फॉलो अप करके पज़ेशन लेटर इन्होंने ही निकलवाया।',
+        'हैंडओवर के समय ये खुद साथ थे और फ्लैट जांच कराया।',
+        'पज़ेशन जल्दी मिला, साथ वाले प्रोजेक्ट से भी पहले।'
+      ],
+      investment: [
+        'हमने यह सिर्फ निवेश के लिए लिया था और किराया तब से नियमित आ रहा है।',
+        'किस प्रोजेक्ट में किराया जल्दी लगता है, यह साफ बताया।',
+        'तीन साल में पैसा दोगुना जैसा झूठा वादा नहीं किया, सही रिटर्न बताया।',
+        'यह इनसे हमारी दूसरी प्रॉपर्टी है। पहली रहने के लिए, यह निवेश के लिए।',
+        'रिटर्न अच्छा रहा है, किराए से ईएमआई निकल जाती है।',
+        'बजट तीस लाख के अंदर चाहिए था, बिना ऊपर धकेले वही दिलवाया।',
+        'बैंक लोन भी आसानी से हो गया और रेट भी सबसे अच्छा मिला।'
+      ],
+      locality: [
+        'बाज़ार और स्कूल दोनों पैदल दूरी पर हैं, यही चाहिए था।',
+        'इस इलाके में सड़क और पानी पहले वाली जगह से काफी बेहतर है।',
+        'सोसाइटी शांत है और गेट पर सुरक्षा ठीक है।',
+        'हाईवे पास है तो गुड़गांव आना जाना आसान रहता है।',
+        'प्राइम लोकेशन है, हाईवे पास है तो एनसीआर आना जाना आसान।',
+        'गेटेड सोसाइटी चाहिए थी, वही मिली।',
+        'सोसाइटी अच्छी तरह मेंटेन है और सुविधाएं सच में काम करती हैं।'
+      ],
+      family: [
+        'हमें फैमिली टाइप सोसाइटी चाहिए थी और यह बिल्कुल वैसी ही है।',
+        'माता पिता साथ रहते हैं, इन्होंने ग्राउंड फ्लोर वाला घर सुझाया जो सही रहा।',
+        'स्कूल के पास चाहिए था, उसी हिसाब से प्रॉपर्टी दिखाई।',
+        'आस पास शरीफ परिवार हैं, बच्चों के लिए यही सबसे ज़रूरी है।',
+        'सोसाइटी सुरक्षित है और सुरक्षा चौबीस घंटे रहती है।',
+        'अंदर बच्चों के खेलने की जगह है, बच्चे रोज़ शाम वहीं रहते हैं।'
+      ],
+      outstation: [
+        'हम गुड़गांव में हैं, ज़्यादा आ नहीं पाते थे, इसलिए हर प्रॉपर्टी की वीडियो भेजी।',
+        'भिवाड़ी के बाहर रहते हैं तो ज़्यादातर काम व्हाट्सएप पर ही हो गया।',
+        'दूसरे शहर में नौकरी है, सिर्फ दो बार आना पड़ा, बाकी इन्होंने संभाल लिया।',
+        'बाहर से होने की वजह से रेट का अंदाज़ा नहीं था। इन्होंने सच बताया।'
+      ],
       hindsight: [
         'किराया बिल्कुल उतना ही आया जितना इन्होंने बताया था।',
         'इलाका वैसे ही विकसित हुआ जैसा इन्होंने कहा था।',
@@ -368,7 +535,8 @@ window.BANK = {
         'रजिस्ट्री और कागज़ी काम इन्होंने संभाला। हमें दौड़-भाग नहीं करनी पड़ी।',
         'सारे दस्तावेज़ और रजिस्ट्री का काम इनकी टीम ने किया।',
         'एग्रीमेंट से रजिस्ट्री तक हर कागज़ इन्होंने तैयार कराया।',
-        'रजिस्ट्री वाले दिन का पूरा इंतज़ाम इन्होंने किया। एक ही बार में काम हो गया।'
+        'रजिस्ट्री वाले दिन का पूरा इंतज़ाम इन्होंने किया। एक ही बार में काम हो गया।',
+        'दस्तावेज़ का काम आसान था और रजिस्ट्री बिल्कुल परेशानी रहित रही।'
       ],
       price: [
         'रेट भी बजट में करा दिया।',
@@ -380,7 +548,8 @@ window.BANK = {
         'पैसे देने से पहले सारे कागज़ जांचे। भरोसा बन गया।',
         'टाइटल और अप्रूवल पहले जांचे। हर कागज़ समझाया भी।',
         'एक प्रॉपर्टी के कागज़ साफ नहीं थे। इन्होंने सीधा मना कर दिया।',
-        'टोकन देने से पहले टाइटल और म्यूटेशन दोनों जांचे।'
+        'टोकन देने से पहले टाइटल और म्यूटेशन दोनों जांचे।',
+        'ये रेरा रजिस्टर्ड हैं, प्रमाणपत्र बिना मांगे ही दिखा दिया।'
       ],
       fast: [
         'साइट विज़िट से रजिस्ट्री तक सब तीन हफ्ते में हो गया।',
@@ -392,7 +561,8 @@ window.BANK = {
         'कोई छिपा चार्ज नहीं। जो शुरू में बताया वही लगा।',
         'हर खर्च पहले से साफ था। अंत में कोई सरप्राइज़ नहीं।',
         'ब्रोकरेज शुरू में ही बता दिया था। बाद में बदला नहीं।',
-        'हर रुपया समझाकर लिया। कुछ छिपाया नहीं।'
+        'हर रुपया समझाकर लिया। कुछ छिपाया नहीं।',
+        'शुरू से पारदर्शी कीमत थी। बाद में कोई छिपा चार्ज नहीं।'
       ],
       loan: [
         'होम लोन की फाइल और बैंक का काम भी इन्होंने कराया।',
@@ -404,7 +574,9 @@ window.BANK = {
         'सिर्फ बजट वाली प्रॉपर्टी दिखाई। समय बर्बाद नहीं किया।',
         'कोई दबाव नहीं डाला। निर्णय हमारा ही रहा।',
         'कौन सी प्रॉपर्टी देखने लायक नहीं, यह भी साफ बताया।',
-        'अपने फायदे के लिए किसी प्रॉपर्टी की तरफ नहीं धकेला।'
+        'अपने फायदे के लिए किसी प्रॉपर्टी की तरफ नहीं धकेला।',
+        'ईमानदार डीलर हैं, इस बाज़ार में यह बड़ी बात है।',
+        'रेडी टू मूव और निर्माणाधीन दोनों दिखाए, दोनों का जोखिम साफ बताया।'
       ],
       support: [
         'रजिस्ट्री के बाद पज़ेशन और म्यूटेशन में भी मदद की।',

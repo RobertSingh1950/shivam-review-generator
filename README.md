@@ -15,6 +15,7 @@ then sends them to the buyer on WhatsApp as copy-paste-or-edit options.
 
 - English, Hinglish and Hindi
 - Wording adapts to when they bought, including the purchase year (see below)
+- 16 themes and a 50-phrase coverage tracker (see below)
 - One button: **Send on WhatsApp & log**. It opens WhatsApp with the message ready for that
   client's number and, in the same click, logs the deal and retires the wording.
 - Every draft is editable, with live checks: word count, locality named, property type named,
@@ -37,6 +38,29 @@ Reviews get filtered by Google, and spotted by readers, when they share phrasing
 
 Verified end to end: 10 consecutive clients, 20 options sent, zero repeated sentences, then a
 clean refusal at client 11.
+
+## Review themes
+
+Sixteen themes, ticked per client, decide what the review actually talks about:
+
+- **What we did** — registry/paperwork, price negotiation, title checks, fast closing,
+  transparent pricing, home loan, honest options, after-sale support, area advice,
+  responsiveness, and buying from outside Bhiwadi (video walkthroughs, WhatsApp-run deals).
+- **What they got** — possession and handover, the locality itself (market, school, roads,
+  park, security), family-friendly society, investment and rental returns, industrial plot
+  and RIICO land, and how it turned out since (older deals only).
+
+## Phrase coverage
+
+The page tracks 50 target justification phrases — the ones Google bolds under a listing in
+the Map Pack — grouped as trust/process, property types, location, lifestyle, and investment.
+Coverage is measured across **everything sent plus any existing reviews pasted in**, never per
+review: one review naming ten of these reads like an advert. When generating, the tool
+quietly prefers wording that picks up phrases the profile is still missing, but only from
+lines that genuinely fit the deal you ticked. Nothing is ever forced in.
+
+Measured: 8 varied clients took coverage from 0 to 38 of 50, with each individual review
+carrying only one or two phrases.
 
 ## When they bought
 
