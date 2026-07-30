@@ -72,6 +72,13 @@
   .kw-group { font-size: 12px; color: #d9a441; font-weight: 700; margin-top: 10px; }
   .kw-score { font-size: 13px; color: #9aa3b2; margin-bottom: 4px; }
   .kw-score b { color: #e8eaf0; }
+  .guide { background: #181c24; border: 1px solid #262c38; border-left: 3px solid #35d6f4; border-radius: 10px; padding: 13px 15px; margin-bottom: 16px; }
+  .guide > summary { color: #35d6f4; font-size: 14px; }
+  .guide-body { font-size: 13px; color: #9aa3b2; margin-top: 10px; }
+  .guide-body p { margin-bottom: 10px; }
+  .guide-body b { color: #e8eaf0; }
+  .guide-body ol { margin: 0 0 10px 18px; }
+  .guide-body li { margin-bottom: 6px; }
   .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #2ea86f;
            color: #04120a; padding: 10px 18px; border-radius: 8px; font-weight: 700; display: none; z-index: 9; max-width: 90%; text-align: center; }
 </style>
@@ -94,10 +101,73 @@
   new lines rather than repeat old ones.
 </div>
 
+<details class="guide" id="guide">
+  <summary>📖 Ye tool kaise use karna hai — pehli baar padh lo (2 minute)</summary>
+  <div class="guide-body">
+    <p><b>Ye kya hai.</b> Jab kisi client ka kaam pura ho jaye — flat, plot, ya humne unki
+    property bikwa di ho — to ye tool unke liye 3 alag-alag review draft bana deta hai, aur
+    seedha unke WhatsApp par bhej deta hai. Client ko sirf copy karke Google par paste karna
+    hota hai. Chahe to badal bhi sakta hai, ya khud ka likh sakta hai. Ye unki marzi hai.</p>
+
+    <p><b>Sabse important niyam.</b> Sirf un logon ko bhejo jinka <u>sach mein kaam hua hai</u>.
+    Review ke badle koi discount, gift ya paisa kabhi mat offer karna. Client ki taraf se khud
+    kabhi review mat likhna. Ye teen cheezein Google pakad leta hai aur poori profile par asar
+    padta hai.</p>
+
+    <p><b>Kadam by kadam:</b></p>
+    <ol>
+      <li><b>Deal type</b> chuno — unhone property li thi, ya humne unki bikwayi thi.</li>
+      <li><b>Client ka naam aur WhatsApp number</b> daalo. Number zaroori hai, usi par message
+      jaata hai.</li>
+      <li><b>Locality bilkul theek likho</b> — "Bhiwadi" nahi, balki "UIT Sector 6, Bhiwadi"
+      ya "Ashiana Aangan". Yahi cheez Google search mein humein upar laati hai.</li>
+      <li><b>Property type</b> likho — 2BHK flat, industrial plot, factory shed, jo bhi tha.</li>
+      <li><b>Mahina aur saal</b> chuno jab deal hui thi. Sirf saal kaafi hai. Agar deal purani
+      hai (6 mahine se zyada), tool apne aap alag tarah ki wording banata hai, jaise "hum yahan
+      2024 se reh rahe hain" — aisa review zyada asli lagta hai.</li>
+      <li><b>Jo humne unke liye sabse acha kiya</b> wo 1 se 3 cheezein tick karo. Sirf wahi jo
+      sach mein hua ho. Jhoothi baat kabhi tick mat karo.</li>
+      <li>Agar client ne khud kuch bola tha (jaise "aapne jo bola wahi rate mila"), to wo line
+      likh do. Ye sabse asli line hoti hai.</li>
+      <li><b>Generate</b> dabao. 3 draft aayenge. Padh lo. Kuch galat lage to seedha usi box
+      mein sudhar sakte ho.</li>
+      <li>Do option tick rakho (3 bhejne se message lamba lagta hai), phir
+      <b>green WhatsApp button</b> dabao. Message chat mein khul jayega, bas send karna hai.</li>
+    </ol>
+
+    <p><b>Ek line dobara kabhi nahi jaati.</b> Jo bhi wording ek client ko chali gayi, tool use
+    hamesha ke liye hata deta hai. Isliye do clients ko kabhi same review nahi milega — yahi
+    baat reviews ko asli rakhti hai. Jab lines khatam ho jayen to tool <b>generate karna band kar
+    dega</b> aur bolega ki nayi lines add karo. Wo galti nahi hai, wo safety hai. Us waqt
+    "Add your own lines" mein nayi line likh do, ya language badal lo.</p>
+
+    <p><b>Roz ka niyam:</b> ek din mein 1-2 se zyada review request mat bhejo. Ek saath 10 log
+    review karenge to Google ko shak ho jata hai. Dheere dheere, har hafte 2-3, saal bhar —
+    yahi sabse surakshit tareeka hai.</p>
+
+    <p><b>Do phone use karte ho?</b> Tool har phone mein alag hisaab rakhta hai. Isliye hafte
+    mein ek baar <b>Export memory</b> karke file doosre phone mein <b>Import</b> kar do, warna
+    dono phone se ek hi line do logon ko chali ja sakti hai.</p>
+
+    <p><b>Phrase coverage wala box.</b> Neeche 50 phrases ki list hai — jaise "gated society",
+    "RIICO land", "near school", "no hidden charges". Google inhi shabdon ko pakad kar humari
+    listing ke neeche dikhata hai. Jo phrase abhi tak kisi review mein nahi aaya, wo grey rehta
+    hai. Zaroorat nahi ki ek review mein sab aa jayen — balki ek review mein 1-2 hi hone
+    chahiye. Dheere dheere alag alag client se poori list bhar jayegi.</p>
+
+    <p><b>Client jawab na de to?</b> Ek baar yaad dila do, uske baad chhod do. Baar baar mat
+    poochho. Jo log khud khush hain wahi likhte hain, aur wahi review sabse asli lagta hai.</p>
+  </div>
+</details>
+
 <!-- 1 · deal ------------------------------------------------------------- -->
 <div class="card">
   <div class="step">1 · The deal</div>
   <div class="grid">
+    <div><label for="f-deal">Deal type</label><select id="f-deal">
+      <option value="buy">They bought a property</option>
+      <option value="sell">They sold through us</option>
+    </select></div>
     <div><label for="f-name">Client name</label><input type="text" id="f-name" placeholder="e.g. Rakesh" autocomplete="off"></div>
     <div><label for="f-phone">Client WhatsApp number (required)</label><input type="tel" id="f-phone" placeholder="9876543210" autocomplete="off"></div>
     <div><label for="f-loc">Exact locality / society</label><input type="text" id="f-loc" list="loc-list" placeholder="e.g. UIT Sector 6, Bhiwadi" autocomplete="off"><datalist id="loc-list"></datalist></div>
@@ -323,9 +393,17 @@
   // near school and possession on time come from — the ones Google bolds as justifications.
   var GROUPS = [
     ['What we did for them', ['paperwork', 'price', 'legal', 'fast', 'transparent', 'loan', 'options', 'support', 'area', 'responsive', 'outstation']],
-    ['What they got', ['possession', 'locality', 'family', 'investment', 'industrial', 'hindsight']]
+    ['What they got', ['possession', 'locality', 'family', 'investment', 'industrial', 'hindsight']],
+    ['Selling for them', SELL_BENEFITS]
   ];
+  // Seller-side families. A seller cannot say "we paid" or "they showed us options",
+  // so these are phrased from the other side of the table.
+  var SELL_BENEFITS = ['sellprice', 'sellspeed', 'sellbuyer', 'sellpaper'];
   var BENEFITS = [
+    ['sellprice', 'Got a good price for them'],
+    ['sellspeed', 'Sold it quickly'],
+    ['sellbuyer', 'Serious buyers only'],
+    ['sellpaper', 'Seller-side paperwork & payment'],
     // Only true once time has passed, so this one is offered for older deals only.
     ['hindsight', 'How it turned out since'],
     ['possession', 'Possession & handover'],
@@ -352,6 +430,8 @@
     en: {
       intro: 'Hi {name}, it was a pleasure helping you with the {type} in {loc}!',
       introOld: 'Hi {name}, hope you are doing well! It has been a while since we helped you with the {type} in {loc}, and I still remember that deal.',
+      introSell: 'Hi {name}, it was a pleasure handling the sale of your {type} in {loc}!',
+      introSellOld: 'Hi {name}, hope you are doing well! It has been a while since we sold your {type} in {loc} for you.',
       body: 'If you have 60 seconds, a quick Google review would mean a lot to our small team:\n{link}\n\nI know you are busy settling in, so I have written out a couple of options based on our work together. Copy one, change it however you like, or write your own. Whatever feels right to you.',
       outro: 'Thank you again, and call me any time you need anything.',
       question: 'Hi {name}, it was a pleasure helping you with the {type} in {loc}!\n\nIf you have a minute, a Google review would really help our small team:\n{link}\n\nNo need to think about what to write. Answering these three in your own words is perfect:\n1. What did you buy and in which area?\n2. What was the most helpful part of working with us?\n3. Would you suggest us to someone else looking there?\n\nThank you again!'
@@ -359,6 +439,8 @@
     hinglish: {
       intro: 'Hi {name}, aapke {loc} wale {type} mein help karke acha laga!',
       introOld: 'Hi {name}, umeed hai aap theek honge! Aapke {loc} wale {type} ko kaafi time ho gaya, par wo deal aaj bhi yaad hai.',
+      introSell: 'Hi {name}, aapka {loc} wala {type} bikwa kar acha laga!',
+      introSellOld: 'Hi {name}, umeed hai aap theek honge! Aapka {loc} wala {type} bikwaye kaafi time ho gaya.',
       body: 'Agar 60 second mile to ek chhota sa Google review humari choti si team ke liye bahut matter karta hai:\n{link}\n\nAap abhi shift hone mein busy honge, isliye maine 2 option likh diye hain. Inme se koi copy kar lijiye, apne hisaab se badal lijiye, ya apne shabdon mein likh dijiye. Jaisa aapko theek lage.',
       outro: 'Thank you, aur kabhi bhi kuch zarurat ho to call kar lijiyega.',
       question: 'Hi {name}, aapke {loc} wale {type} mein help karke acha laga!\n\nAgar ek minute mile to Google review humari team ke liye bahut helpful hoga:\n{link}\n\nSochne ki zarurat nahi, bas apne shabdon mein in teen baaton ka jawab likh dijiye:\n1. Kya liya aur kis area mein?\n2. Humare saath kaam karne mein sabse acha kya laga?\n3. Kya kisi aur ko recommend karenge?\n\nThank you!'
@@ -366,6 +448,8 @@
     hi: {
       intro: 'नमस्ते {name}, {loc} में आपके {type} में मदद करके अच्छा लगा!',
       introOld: 'नमस्ते {name}, आशा है आप ठीक होंगे! {loc} वाले आपके {type} को काफी समय हो गया, पर वह सौदा आज भी याद है।',
+      introSell: 'नमस्ते {name}, आपका {loc} वाला {type} बिकवा कर अच्छा लगा!',
+      introSellOld: 'नमस्ते {name}, आशा है आप ठीक होंगे! आपका {loc} वाला {type} बिकवाए काफी समय हो गया।',
       body: 'अगर एक मिनट मिले तो एक छोटा सा गूगल रिव्यू हमारी छोटी टीम के लिए बहुत मायने रखता है:\n{link}\n\nआप अभी शिफ्टिंग में व्यस्त होंगे, इसलिए मैंने दो विकल्प लिख दिए हैं। इनमें से कोई कॉपी कर लीजिए, अपने हिसाब से बदल लीजिए, या अपने शब्दों में लिख दीजिए। जैसा आपको ठीक लगे।',
       outro: 'धन्यवाद, और कभी भी कोई ज़रूरत हो तो कॉल कर लीजिएगा।',
       question: 'नमस्ते {name}, {loc} में आपके {type} में मदद करके अच्छा लगा!\n\nअगर एक मिनट मिले तो गूगल रिव्यू हमारी टीम के लिए बहुत मददगार होगा:\n{link}\n\nसोचने की ज़रूरत नहीं, बस अपने शब्दों में इन तीन बातों का जवाब लिख दीजिए:\n1. क्या लिया और किस इलाके में?\n2. हमारे साथ काम करने में सबसे अच्छा क्या लगा?\n3. क्या किसी और को सुझाएंगे?\n\nधन्यवाद!'
@@ -403,6 +487,10 @@
       : slot === 'closer' ? BANK[lang].closers
       : slot === 'openerOld' ? BANK[lang].openersOld
       : slot === 'closerOld' ? BANK[lang].closersOld
+      : slot === 'openerSell' ? BANK[lang].openersSell
+      : slot === 'closerSell' ? BANK[lang].closersSell
+      : slot === 'openerSellOld' ? BANK[lang].openersSellOld
+      : slot === 'closerSellOld' ? BANK[lang].closersSellOld
       : (BANK[lang].benefits[slot.slice(2)] || []);
     var custom = (MEM.custom[lang] || {})[slot] || [];
     var out = [];
@@ -499,8 +587,12 @@
     var m = monthsAgo();
     return m !== null && m >= 7;
   }
+  function isSell() { return $('f-deal').value === 'sell'; }
+  // Four pools per language: buyer or seller, recent or looking back.
   function slotFor(kind) {
-    return isOld() ? (kind === 'opener' ? 'openerOld' : 'closerOld') : kind;
+    var sell = isSell(), old = isOld();
+    if (kind === 'opener') return sell ? (old ? 'openerSellOld' : 'openerSell') : (old ? 'openerOld' : 'opener');
+    return sell ? (old ? 'closerSellOld' : 'closerSell') : (old ? 'closerOld' : 'closer');
   }
   function renderWhenNote() {
     var m = monthsAgo(), note = $('when-note');
@@ -516,8 +608,8 @@
         : years <= 1 ? 'last year or so' : 'about ' + years + ' years ago')
       : m < 1 ? 'this month' : m < 12 ? m + ' months ago'
         : years === 1 ? 'about a year ago' : years + ' years ago';
-    note.innerHTML = 'Bought <b>' + whenText() + '</b>, ' + human + '. Using <b>' +
-      (isOld() ? 'looking-back wording' : 'recent-purchase wording') + '</b>' +
+    note.innerHTML = (isSell() ? 'Sold <b>' : 'Bought <b>') + whenText() + '</b>, ' + human + '. Using <b>' +
+      (isOld() ? 'looking-back wording' : isSell() ? 'recent-sale wording' : 'recent-purchase wording') + '</b>' +
       (isOld() ? ', and the "How it turned out since" benefit is available.' : '.');
   }
 
@@ -576,7 +668,9 @@
 
   var slotSel = $('c-slot');
   [['opener', 'Opening line (recent buyer)'], ['closer', 'Closing line (recent buyer)'],
-   ['openerOld', 'Opening line (bought a while ago)'], ['closerOld', 'Closing line (bought a while ago)']].concat(
+   ['openerOld', 'Opening line (bought a while ago)'], ['closerOld', 'Closing line (bought a while ago)'],
+   ['openerSell', 'Opening line (seller)'], ['closerSell', 'Closing line (seller)'],
+   ['openerSellOld', 'Opening line (sold a while ago)'], ['closerSellOld', 'Closing line (sold a while ago)']].concat(
     BENEFITS.map(function (b) { return ['b:' + b[0], 'Benefit — ' + b[1]]; })
   ).forEach(function (o) {
     var opt = document.createElement('option');
@@ -588,8 +682,12 @@
     var lang = $('f-lang').value, old = isOld();
     BENEFITS.forEach(function (b) {
       var c = chipEls[b[0]], left = freshCount(lang, 'b:' + b[0]);
-      // "How it turned out since" only makes sense once time has passed.
-      var blocked = b[0] === 'hindsight' && !old;
+      // Seller families on sell deals, buyer families on buy deals. "How it turned out
+      // since" additionally needs time to have passed.
+      var isSellFam = SELL_BENEFITS.indexOf(b[0]) !== -1;
+      var wrongSide = isSellFam !== isSell();
+      c.label.style.display = wrongSide ? 'none' : '';
+      var blocked = wrongSide || (b[0] === 'hindsight' && !old);
       if (blocked && c.cb.checked) c.cb.checked = false;
       c.cb.disabled = blocked;
       c.label.className = 'chip' + (c.cb.checked ? ' on' : '') + (left === 0 || blocked ? ' dry' : '');
@@ -753,7 +851,7 @@
       meta.push(ids);
     }
     return { vars: vars, drafts: drafts, meta: meta, lang: lang, benefits: chosen, short: n < 3,
-      old: isOld(), when: vars.when };
+      old: isOld(), sell: isSell(), when: vars.when };
   }
 
   // Try a few seeds and keep the set with the least resemblance to anything already out
@@ -873,7 +971,10 @@
       $('ask-text').value = fill(t.question, v);
     } else {
       var opts = includedIndexes().map(function (idx, n) { return 'Option ' + (n + 1) + ':\n' + state.drafts[idx]; }).join('\n\n');
-      $('ask-text').value = [fill(state.old && t.introOld ? t.introOld : t.intro, v), fill(t.body, v), opts, t.outro]
+      var lead = state.sell
+        ? (state.old ? t.introSellOld : t.introSell)
+        : (state.old ? t.introOld : t.intro);
+      $('ask-text').value = [fill(lead, v), fill(t.body, v), opts, t.outro]
         .filter(function (x) { return x; }).join('\n\n');
     }
     var to = phoneDigits();
@@ -914,6 +1015,7 @@
       type: state.vars.type,
       lang: state.lang,
       bought: state.when || '',
+      side: state.sell ? 'sold' : 'bought',
       benefits: state.benefits.join('|'),
       mode: state.mode === 'question' ? 'question' : 'drafts',
       drafts: sentIdx.map(function (i) { return state.drafts[i]; })
@@ -1025,6 +1127,7 @@
   $('f-name').addEventListener('input', function () { buildAsk(); });
   $('f-phone').addEventListener('input', function () { buildAsk(); });
   $('f-lang').addEventListener('change', function () { paintChips(); renderMeter(); });
+  $('f-deal').addEventListener('change', function () { paintChips(); renderMeter(); renderWhenNote(); });
   ['f-month', 'f-year'].forEach(function (id) {
     $(id).addEventListener('change', function () { renderWhenNote(); paintChips(); renderMeter(); });
   });
@@ -1101,9 +1204,9 @@
   $('btn-csv').addEventListener('click', function () {
     if (!MEM.log.length) { toast('Nothing to export'); return; }
     var q = function (s) { return '"' + String(s == null ? '' : s).replace(/"/g, '""') + '"'; };
-    var rows = [['Date', 'Time', 'Client', 'Phone', 'Locality', 'Property type', 'Bought', 'Language', 'Benefits', 'Mode', 'Sent text']];
+    var rows = [['Date', 'Time', 'Client', 'Phone', 'Locality', 'Property type', 'Bought/Sold', 'When', 'Language', 'Benefits', 'Mode', 'Sent text']];
     MEM.log.forEach(function (e) {
-      rows.push([e.date, e.time, e.name, e.phone, e.loc, e.type, e.bought, e.lang, e.benefits, e.mode, (e.drafts || []).join(' ||| ')]);
+      rows.push([e.date, e.time, e.name, e.phone, e.loc, e.type, e.side || 'bought', e.bought, e.lang, e.benefits, e.mode, (e.drafts || []).join(' ||| ')]);
     });
     var csv = rows.map(function (r) { return r.map(q).join(','); }).join('\r\n');
     var a = document.createElement('a');

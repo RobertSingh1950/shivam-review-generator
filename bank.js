@@ -91,7 +91,75 @@ window.BANK = {
       'Happy with the decision even today.',
       'If you are buying in {loc}, they can be trusted.'
     ],
+    openersSell: [
+      'Sold my {type} in {loc} through {brand}.',
+      'My {type} in {loc} was on sale for months. {brand} closed it in a few weeks.',
+      'We sold our {type} in {loc} with the help of {brand}.',
+      '{brand} handled the sale of our {type} in {loc}.',
+      'Wanted to sell my {type} in {loc} quickly and they managed it.',
+      'Gave my {type} in {loc} to {brand} after trying on my own for a long time.',
+      'We were shifting out of Bhiwadi and {brand} sold our {type} in {loc} for us.',
+      'My {type} in {loc} was lying vacant. {brand} found a buyer for it.',
+      'Sold our {type} in {loc} through {brand} and bought again in the same city.',
+      'Listed my {type} in {loc} with them and the response started within days.'
+    ],
+    openersSellOld: [
+      'Sold my {type} in {loc} through {brand} back in {when}. Writing this late.',
+      'We sold our {type} in {loc} in {when} through {brand} and the whole thing was clean.',
+      'It has been a while since {brand} sold our {type} in {loc} for us.',
+      '{brand} sold our {type} in {loc} in {when}. Payment and papers were all settled properly.',
+      'A while back {brand} handled the sale of my {type} in {loc}. Sharing it now.',
+      'Our {type} in {loc} was sold through {brand} in {when}. Nothing came up afterwards.'
+    ],
+    closersSell: [
+      'Recommend them if you are trying to sell in {loc}.',
+      'Good option if your property in {loc} is not moving.',
+      'Thanks {agent} for closing it.',
+      'Would list with them again.',
+      'Honest people to sell through.',
+      'If you are selling in Bhiwadi, worth talking to them.',
+      'Happy with how the sale was handled.',
+      'Have told two people in my society about them.',
+      'No complaints from my side as a seller.',
+      'Fair dealing on the seller side too, which is rare.'
+    ],
+    closersSellOld: [
+      'Still recommend them to anyone selling in {loc}.',
+      'Nothing came up even after all this time.',
+      'Late review, but they deserve it.',
+      'Would deal with them again if I sell anything else.',
+      'Thanks {agent}. It was a clean deal.',
+      'Even now I give their number to people selling in {loc}.'
+    ],
     benefits: {
+      sellprice: [
+        'They got me a better price than the two offers I already had.',
+        'They did not under quote my property just to close it fast.',
+        'The rate they suggested was realistic, not an inflated figure to grab the listing.',
+        'I got the full amount I had in mind after their negotiation.',
+        'Best price I could have got in that project at that time.'
+      ],
+      sellspeed: [
+        'It was sold within three weeks of giving it to them.',
+        'I had tried on my own for months with no result. They closed it quickly.',
+        'The buyer was arranged faster than I expected.',
+        'From listing to token it took less than a month.',
+        'They did not let it sit idle. Site visits started immediately.'
+      ],
+      sellbuyer: [
+        'They brought only serious buyers, not people who wanted to look around.',
+        'The buyer they found paid on time without any drama.',
+        'Every visit was scheduled properly and someone from their side was present.',
+        'They screened the buyers first, so my time was not wasted.',
+        'No time pass visitors were sent to my flat.'
+      ],
+      sellpaper: [
+        'Society dues, NOC and the registry paperwork were all coordinated by them.',
+        'They explained the tax side before I agreed on the price.',
+        'Payment came through the bank properly and they tracked every instalment.',
+        'All the seller side documents were arranged by their team.',
+        'Registry day was handled by them from both sides.'
+      ],
       industrial: [
         'We took an industrial plot in the RIICO area and the allotment process was explained properly.',
         'They knew which RIICO industrial area suited our unit size and budget.',
@@ -312,7 +380,55 @@ window.BANK = {
       'Do padosiyon ne humara experience dekh kar inse hi liya.',
       'Thanks {agent}. Ghar mein time acha guzra hai.'
     ],
+    openersSell: [
+      'Maine apna {type} {loc} mein {brand} ke through becha.',
+      '{loc} wala {type} kai mahine se bik nahi raha tha. {brand} ne kuch hafton mein karwa diya.',
+      '{brand} ne humara {loc} wala {type} bikwaya.',
+      'Khud kaafi koshish ki, phir {loc} wala {type} {brand} ko de diya.',
+      'Bhiwadi se shift ho rahe the, {loc} wala {type} {brand} ne bech diya.',
+      '{loc} wala {type} khaali pada tha. {brand} ne buyer dhundh diya.'
+    ],
+    openersSellOld: [
+      '{when} mein {brand} ke through {loc} wala {type} becha tha. Review likhne mein der ho gayi.',
+      'Humne {loc} wala {type} {when} mein {brand} se bikwaya tha, sab kuch saaf raha.',
+      'Kaafi time ho gaya, {brand} ne humara {loc} wala {type} bikwaya tha.',
+      '{loc} wala {type} {when} mein bika tha inke through. Baad mein koi dikkat nahi aayi.'
+    ],
+    closersSell: [
+      'Bechna hai {loc} mein to inse baat karo.',
+      'Agar aapki property nahi bik rahi to ye sahi option hain.',
+      'Thanks {agent}, deal karwa di.',
+      'Dobara bhi inhi ko dunga.',
+      'Bechne ke liye imaandar log hain.',
+      'Seller side par bhi sahi vyavhar, ye baat kam milti hai.'
+    ],
+    closersSellOld: [
+      'Aaj bhi {loc} mein bechne walon ko inka naam deta hoon.',
+      'Itne time baad bhi koi dikkat nahi aayi.',
+      'Der se likh raha hoon, par ye deserve karte hain.',
+      'Thanks {agent}. Deal saaf thi.'
+    ],
     benefits: {
+      sellprice: [
+        'Jo do offer mere paas the, unse behtar rate inhone dilwaya.',
+        'Jaldi bechne ke chakkar mein rate kam nahi karaya.',
+        'Listing lene ke liye jhootha uncha rate nahi bataya, sach bataya.'
+      ],
+      sellspeed: [
+        'Inhe dene ke teen hafte mein bik gaya.',
+        'Khud mahino koshish ki thi, inhone jaldi karwa diya.',
+        'Dene ke turant baad visit shuru ho gaye the.'
+      ],
+      sellbuyer: [
+        'Sirf serious buyer laye, time pass wale nahi.',
+        'Jo buyer laye usne paisa time par diya, koi drama nahi.',
+        'Har visit fix time par karwayi aur khud saath rahe.'
+      ],
+      sellpaper: [
+        'Society dues, NOC aur registry ka kaam inhone hi karwaya.',
+        'Rate final karne se pehle tax wali baat samjha di.',
+        'Payment bank se sahi tarike se aayi, har instalment ka hisaab rakha.'
+      ],
       industrial: [
         'RIICO area mein industrial plot liya, allotment ka process theek se samjhaya.',
         'Factory shed pehle rent par dilwaya, baad mein humne khareed liya.',
@@ -480,7 +596,55 @@ window.BANK = {
       'दो पड़ोसियों ने हमारा अनुभव देखकर इन्हीं से लिया।',
       'धन्यवाद {agent}। घर में समय अच्छा बीता है।'
     ],
+    openersSell: [
+      'मैंने अपना {type} {loc} में {brand} के ज़रिए बेचा।',
+      '{loc} वाला {type} कई महीने से नहीं बिक रहा था। {brand} ने कुछ हफ्तों में करा दिया।',
+      '{brand} ने हमारा {loc} वाला {type} बिकवाया।',
+      'खुद काफी कोशिश की, फिर {loc} वाला {type} {brand} को दे दिया।',
+      'भिवाड़ी से शिफ्ट हो रहे थे, {loc} वाला {type} {brand} ने बेच दिया।',
+      '{loc} वाला {type} खाली पड़ा था। {brand} ने खरीदार ढूंढ दिया।'
+    ],
+    openersSellOld: [
+      '{when} में {brand} के ज़रिए {loc} वाला {type} बेचा था। लिखने में देर हो गई।',
+      'हमने {loc} वाला {type} {when} में इनसे बिकवाया था, सब साफ रहा।',
+      'काफी समय हो गया, {brand} ने हमारा {loc} वाला {type} बिकवाया था।',
+      '{loc} वाला {type} {when} में बिका था। बाद में कोई दिक्कत नहीं आई।'
+    ],
+    closersSell: [
+      '{loc} में बेचना है तो इनसे बात करें।',
+      'अगर आपकी प्रॉपर्टी नहीं बिक रही तो ये सही विकल्प हैं।',
+      'धन्यवाद {agent}, सौदा करा दिया।',
+      'दोबारा भी इन्हीं को दूंगा।',
+      'बेचने के लिए ईमानदार लोग हैं।',
+      'विक्रेता की तरफ से भी सही व्यवहार, यह कम मिलता है।'
+    ],
+    closersSellOld: [
+      'आज भी {loc} में बेचने वालों को इनका नाम देता हूं।',
+      'इतने समय बाद भी कोई दिक्कत नहीं आई।',
+      'देर से लिख रहा हूं, पर ये इसके हकदार हैं।',
+      'धन्यवाद {agent}। सौदा साफ था।'
+    ],
     benefits: {
+      sellprice: [
+        'जो दो प्रस्ताव मेरे पास थे, उनसे बेहतर रेट इन्होंने दिलवाया।',
+        'जल्दी बेचने के चक्कर में रेट कम नहीं कराया।',
+        'लिस्टिंग लेने के लिए झूठा ऊंचा रेट नहीं बताया।'
+      ],
+      sellspeed: [
+        'इन्हें देने के तीन हफ्ते में बिक गया।',
+        'खुद महीनों कोशिश की थी, इन्होंने जल्दी करा दिया।',
+        'प्रॉपर्टी खाली नहीं पड़ी रही, विज़िट तुरंत शुरू हो गए।'
+      ],
+      sellbuyer: [
+        'सिर्फ गंभीर खरीदार लाए, समय बर्बाद करने वाले नहीं।',
+        'जो खरीदार लाए उसने पैसा समय पर दिया।',
+        'हर विज़िट तय समय पर कराई और खुद साथ रहे।'
+      ],
+      sellpaper: [
+        'सोसाइटी ड्यूज़, एनओसी और रजिस्ट्री का काम इन्होंने ही कराया।',
+        'रेट तय करने से पहले टैक्स वाली बात समझा दी।',
+        'भुगतान बैंक से सही तरीके से आया, हर किस्त का हिसाब रखा।'
+      ],
       industrial: [
         'रीको एरिया में औद्योगिक प्लॉट लिया, आवंटन की प्रक्रिया ठीक से समझाई।',
         'फैक्ट्री शेड पहले किराए पर दिलवाया, बाद में हमने खरीद लिया।',
