@@ -29,19 +29,22 @@
   .chip { display: flex; align-items: center; gap: 7px; border: 1px solid #333a48; border-radius: 999px;
           padding: 7px 13px; font-size: 13px; color: #9aa3b2; cursor: pointer; margin: 0; font-weight: 600; }
   .chip.on { border-color: #d9a441; color: #e8eaf0; }
+  .chip.dry { opacity: .45; }
   .chip input { accent-color: #d9a441; }
   .confirm { display: flex; gap: 9px; align-items: flex-start; margin-top: 14px; font-size: 13px; color: #9aa3b2; font-weight: 500; }
   .confirm input { margin-top: 3px; accent-color: #d9a441; width: 17px; height: 17px; }
-  .actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 14px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 14px; align-items: center; }
   .btn { padding: 11px 16px; border: 1px solid #333a48; border-radius: 9px; font-size: 14px; font-weight: 700;
          cursor: pointer; font-family: inherit; text-decoration: none; display: inline-block; background: #2a3140; color: #e8eaf0; }
   .btn-gold { background: #d9a441; color: #17130a; border-color: #d9a441; }
-  .btn-wa { background: #25d366; color: #06280f; border-color: #25d366; }
+  .btn-wa { background: #25d366; color: #06280f; border-color: #25d366; font-size: 15px; padding: 13px 20px; }
+  .btn-wa.off { background: #2a3140; color: #6b7383; border-color: #333a48; cursor: not-allowed; }
   .btn-sm { padding: 5px 11px; font-size: 12.5px; }
   .err { color: #ff8f8f; font-size: 13px; margin-top: 10px; min-height: 1em; }
   .hint { font-size: 12.5px; color: #9aa3b2; margin-bottom: 10px; }
   .hint code { font-size: 11.5px; word-break: break-all; color: #35d6f4; }
   .draft { background: #10141b; border: 1px solid #262c38; border-radius: 10px; padding: 13px; margin-bottom: 12px; }
+  .draft.reused { border-color: #6b5626; }
   .draft-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 9px; }
   .draft-head strong { color: #d9a441; font-size: 13.5px; }
   .draft-head .actions { margin: 0; }
@@ -49,25 +52,40 @@
   .checks span { border: 1px solid #333a48; border-radius: 6px; padding: 3px 8px; color: #9aa3b2; }
   .checks span.ok { color: #35d6f4; border-color: #23404c; }
   .checks span.warn { color: #ffc46b; border-color: #6b5626; }
+  .checks span.bad { color: #ff8f8f; border-color: #6b2626; }
+  .meter { font-size: 12.5px; color: #9aa3b2; margin-top: 12px; }
+  .meter b { color: #e8eaf0; }
+  .bars { display: grid; gap: 6px; margin-top: 8px; }
+  .bar { display: grid; grid-template-columns: 130px 1fr 60px; gap: 8px; align-items: center; font-size: 11.5px; }
+  .bar .track { height: 7px; background: #262c38; border-radius: 99px; overflow: hidden; }
+  .bar .fill { height: 100%; background: #35d6f4; }
+  .bar .fill.low { background: #ffc46b; }
+  .bar .fill.out { background: #ff8f8f; }
   table { width: 100%; border-collapse: collapse; font-size: 13px; }
   th, td { text-align: left; padding: 7px 8px; border-top: 1px solid #262c38; }
   th { color: #d9a441; }
+  details { margin-top: 12px; }
+  summary { cursor: pointer; font-size: 13px; color: #35d6f4; font-weight: 600; }
   .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #2ea86f;
-           color: #04120a; padding: 10px 18px; border-radius: 8px; font-weight: 700; display: none; z-index: 9; }
+           color: #04120a; padding: 10px 18px; border-radius: 8px; font-weight: 700; display: none; z-index: 9; max-width: 90%; text-align: center; }
 </style>
 </head>
 <body>
 <div class="wrap">
 
 <h1>⭐ Review Request Generator</h1>
-<p class="sub">Internal tool for Shivam Properties · nothing is sent anywhere · everything stays in this phone/browser</p>
+<p class="sub">Internal tool for Shivam Properties · everything stays in this phone or browser</p>
 
 <div class="rules">
   <b>How this is meant to be used.</b> Only after a real, completed deal with a real client.
-  The drafts are a convenience so a busy buyer doesn't have to compose from scratch — they must
+  The drafts are a convenience so a busy buyer doesn't have to compose from scratch. They must
   stay free to edit them, write their own, or ignore you. Never offer anything in exchange for a
-  review, never post on a client's behalf, and never send the same wording twice: Google filters
-  near-duplicate reviews, and this tool checks every draft against everything you have already sent.
+  review, and never post on a client's behalf.
+  <br><br>
+  <b>No sentence is ever sent twice.</b> Every line that goes out on WhatsApp is struck off the
+  bank permanently, so two clients can never receive the same wording. That is what keeps the
+  reviews from looking planted. When a bank runs low the meter below will say so, and you add
+  new lines rather than repeat old ones.
 </div>
 
 <!-- 1 · deal ------------------------------------------------------------- -->
@@ -75,10 +93,10 @@
   <div class="step">1 · The deal</div>
   <div class="grid">
     <div><label for="f-name">Client name</label><input type="text" id="f-name" placeholder="e.g. Rakesh" autocomplete="off"></div>
-    <div><label for="f-phone">Client WhatsApp (optional)</label><input type="tel" id="f-phone" placeholder="9876543210" autocomplete="off"></div>
+    <div><label for="f-phone">Client WhatsApp number (required)</label><input type="tel" id="f-phone" placeholder="9876543210" autocomplete="off"></div>
     <div><label for="f-loc">Exact locality / society</label><input type="text" id="f-loc" list="loc-list" placeholder="e.g. UIT Sector 6, Bhiwadi" autocomplete="off"><datalist id="loc-list"></datalist></div>
     <div><label for="f-type">Property type</label><input type="text" id="f-type" list="type-list" placeholder="e.g. 2BHK flat" autocomplete="off"><datalist id="type-list"></datalist></div>
-    <div><label for="f-agent">Who they dealt with (optional)</label><input type="text" id="f-agent" placeholder="e.g. Pradeep ji" autocomplete="off"></div>
+    <div><label for="f-agent">Who they dealt with</label><input type="text" id="f-agent" placeholder="e.g. Pradeep ji" autocomplete="off"></div>
     <div><label for="f-lang">Language</label><select id="f-lang">
       <option value="en">English</option>
       <option value="hinglish">Hinglish (Roman Hindi)</option>
@@ -92,7 +110,7 @@
   </fieldset>
 
   <div style="margin-top:14px">
-    <label for="f-quote">Anything they said in their own words (optional — the most valuable input)</label>
+    <label for="f-quote">Anything they said in their own words (optional, and the most valuable input)</label>
     <input type="text" id="f-quote" placeholder='e.g. "aapne jo bola wahi rate mila"' autocomplete="off">
   </div>
 
@@ -103,42 +121,90 @@
 
   <div class="actions">
     <button type="button" class="btn btn-gold" id="btn-gen">Generate 3 drafts</button>
-    <button type="button" class="btn" id="btn-regen" hidden>Regenerate (different wording)</button>
+    <button type="button" class="btn" id="btn-regen" hidden>Different wording</button>
   </div>
   <p class="err" id="gen-err" role="status" aria-live="polite"></p>
+
+  <div class="meter" id="meter"></div>
 </div>
 
 <!-- 2 · drafts ----------------------------------------------------------- -->
 <div id="drafts" aria-live="polite"></div>
 
-<!-- 3 · the ask ---------------------------------------------------------- -->
+<!-- 3 · send ------------------------------------------------------------- -->
 <div class="card" id="ask-card" hidden>
-  <div class="step">2 · The message to send</div>
-  <p class="hint">Ticked drafts go in as options. Two is usually right — three starts to feel like a script.</p>
-  <textarea id="ask-text" rows="16" spellcheck="false"></textarea>
+  <div class="step">2 · Send it</div>
+  <p class="hint">Ticked drafts go in as options. Two is usually right, three starts to feel like a script.</p>
+  <textarea id="ask-text" rows="15" spellcheck="false"></textarea>
   <div class="actions">
-    <a class="btn btn-wa" id="wa-link" href="#" target="_blank" rel="noopener">Open in WhatsApp</a>
-    <button type="button" class="btn" data-copy="ask-text">Copy message</button>
-    <button type="button" class="btn" id="btn-question">Question version instead</button>
-    <button type="button" class="btn" id="btn-log">Mark as sent &amp; log</button>
+    <button type="button" class="btn btn-wa" id="btn-send">Send on WhatsApp &amp; log</button>
+    <button type="button" class="btn" data-copy="ask-text">Copy text</button>
+    <button type="button" class="btn" id="btn-question">Question version</button>
   </div>
-  <p class="hint" style="margin:12px 0 0">Review link used: <code id="link-echo"></code></p>
+  <p class="hint" style="margin:12px 0 0" id="send-note">
+    Sending opens WhatsApp with the message ready for <b id="send-to">the client</b>, and at the same
+    moment logs the deal and retires every sentence used, so none of it can reach another client.
+  </p>
 </div>
 
-<!-- 4 · log -------------------------------------------------------------- -->
+<!-- 4 · memory ----------------------------------------------------------- -->
 <div class="card">
-  <div class="step">3 · Sent log</div>
-  <p class="hint">Saved in this browser only. It exists so we never ask the same person twice, and never send wording close to a review already posted.</p>
+  <div class="step">3 · Sent log &amp; memory</div>
+  <p class="hint">Stored in this browser. Export it and import on the other phone so both devices know what has already gone out.</p>
   <div id="log-out"></div>
   <div class="actions">
+    <button type="button" class="btn" id="btn-export">Export memory</button>
+    <button type="button" class="btn" id="btn-import">Import memory</button>
     <button type="button" class="btn" id="btn-csv">Export CSV</button>
-    <button type="button" class="btn" id="btn-clear">Clear log</button>
+    <input type="file" id="file-import" accept=".json,application/json" hidden>
   </div>
+
+  <details>
+    <summary>Reviews already on our Google profile (paste them here)</summary>
+    <p class="hint" style="margin-top:10px">
+      One review per line, or separated by a blank line. New drafts are checked against these too,
+      so nothing we send can resemble a review already sitting on the profile.
+    </p>
+    <textarea id="f-external" rows="6" spellcheck="false" placeholder="Paste existing reviews here"></textarea>
+    <div class="actions"><button type="button" class="btn btn-sm" id="btn-external">Save these</button>
+      <span class="hint" style="margin:0" id="external-count"></span></div>
+  </details>
+
+  <details>
+    <summary>Add your own lines to the bank</summary>
+    <p class="hint" style="margin-top:10px">
+      When a slot runs dry, write new lines here instead of repeating old ones. Use
+      <code>{type}</code>, <code>{loc}</code>, <code>{brand}</code>, <code>{agent}</code> as placeholders.
+      Keep them short and plain, the way people actually type reviews.
+    </p>
+    <div class="grid">
+      <div><label for="c-lang">Language</label><select id="c-lang">
+        <option value="en">English</option><option value="hinglish">Hinglish</option><option value="hi">Hindi</option>
+      </select></div>
+      <div><label for="c-slot">Where it goes</label><select id="c-slot"></select></div>
+    </div>
+    <div style="margin-top:10px">
+      <label for="c-text">The line (one per row)</label>
+      <textarea id="c-text" rows="3" spellcheck="false" placeholder="Bought a {type} in {loc} through {brand}. Good work."></textarea>
+    </div>
+    <div class="actions"><button type="button" class="btn btn-sm" id="btn-custom">Add to bank</button>
+      <span class="hint" style="margin:0" id="custom-count"></span></div>
+  </details>
+
+  <details>
+    <summary>Danger zone</summary>
+    <p class="hint" style="margin-top:10px">
+      Clearing wipes the log and puts every retired sentence back in circulation. Only do this if
+      you are starting fresh, otherwise old wording can go out a second time.
+    </p>
+    <div class="actions"><button type="button" class="btn btn-sm" id="btn-clear">Clear everything</button></div>
+  </details>
 </div>
 
 </div>
-<div class="toast" id="toast">Copied ✅</div>
+<div class="toast" id="toast"></div>
 
+<script src="bank.js"></script>
 <script>
 (function () {
   'use strict';
@@ -148,7 +214,9 @@
   var BRAND = 'Shivam Properties';
   var PLACE_ID = 'ChIJI9dXQz1IDTkREz_x7dguyY0';
   var REVIEW_LINK = 'https://search.google.com/local/writereview?placeid=' + PLACE_ID;
-  var LOG_KEY = 'sp-review-log-v1';
+  var MEM_KEY = 'sp-review-memory-v2';
+  var OLD_KEY = 'sp-review-log-v1';
+  var SIM_LIMIT = 0.45;   // word-overlap above this counts as "reads like the same review"
 
   var LOCALITIES = ['Alwar Bypass Road, Bhiwadi','UIT Sectors, Bhiwadi','Sector 51, Bhiwadi','Sector 53, Bhiwadi',
     'UIT Sector 4, Bhiwadi','UIT Sector 6, Bhiwadi','UIT Sector 8, Bhiwadi','Bhiwadi Phase 1','Bhiwadi Phase 2',
@@ -158,8 +226,8 @@
   var TYPES = ['1BHK flat','2BHK flat','3BHK flat','4BHK flat','builder floor','independent house','villa',
     'residential plot','industrial plot','commercial shop','office space','ready-to-move flat','resale flat','rental flat'];
 
-  // The benefit is what Google actually lifts out as a bolded justification, so each one
-  // is a distinct checkable thing we did — not a mood.
+  // The benefit is what Google lifts out as a bolded justification, so each one is a
+  // distinct checkable thing we did, not a mood.
   var BENEFITS = [
     ['paperwork', 'Registry / paperwork handled'],
     ['price', 'Negotiated a better price'],
@@ -172,169 +240,70 @@
     ['area', 'Honest local area knowledge'],
     ['responsive', 'Always reachable, quick replies']
   ];
+  var BENEFIT_LABEL = {};
+  BENEFITS.forEach(function (b) { BENEFIT_LABEL[b[0]] = b[1]; });
 
-  // ── Phrase bank ─────────────────────────────────────────────────────────
-  // Three slots per review: an opener carrying {type} in {loc}, one or two benefit
-  // sentences, and a closer. Keeping them separate is what produces genuinely different
-  // reviews instead of one template with synonyms swapped in.
-  var BANK = {
-    en: {
-      openers: [
-        'We bought a {type} in {loc} through {brand} last month and the whole process was a lot smoother than we expected.',
-        'Found our {type} in {loc} with the help of {brand}.',
-        '{brand} helped us close a {type} in {loc} and honestly the experience was very straightforward.',
-        'Had been looking for a {type} in {loc} for months before someone suggested {brand}.',
-        'We finalised a {type} in {loc} through {brand} and are genuinely happy with how it went.',
-        'Bought a {type} in {loc} with {brand} after seeing quite a few options with them.',
-        'Recently completed the purchase of a {type} in {loc} with {brand}.'
-      ],
-      closers: [
-        'Would recommend them to anyone looking to buy in {loc}.',
-        'If you are looking for property in {loc}, worth speaking to them first.',
-        'Good experience overall, thank you {agent}.',
-        'Genuinely helpful property dealers in Bhiwadi.',
-        'Happy with the service and would go back to them for our next purchase.',
-        'Recommended if you are searching anywhere around {loc}.',
-        'Thanks {agent} for making it this easy.'
-      ],
-      benefits: {
-        paperwork: ['The registry and paperwork was handled end to end, which saved us a lot of running around.',
-          'They took care of the entire registry process, so we barely had to visit any office ourselves.',
-          'All the documentation and registry formalities were managed by their team.'],
-        price: ['They negotiated the price down more than we thought was possible.',
-          'The rate we finally closed at was better than anything else we were quoted.',
-          'They pushed hard on the price for us instead of just closing the deal quickly.'],
-        legal: ['Every document was checked properly before we paid anything, which gave us real peace of mind.',
-          'They verified the title and approvals first and explained what each paper actually meant.',
-          'The legal checks were done thoroughly before we committed any money.'],
-        fast: ['From the first site visit to registry it was done in a few weeks.',
-          'Everything moved fast without ever feeling rushed.',
-          'The whole thing closed much quicker than we had planned for.'],
-        transparent: ['There were no hidden charges anywhere; whatever was told at the start is what we paid.',
-          'Pricing was clear from day one, no surprise costs at the end.',
-          'They were upfront about every cost including registry and brokerage.'],
-        loan: ['They also helped with the home loan paperwork and coordinated with the bank.',
-          'The loan process was coordinated by their team, which took a big load off us.',
-          'They arranged the bank side of things along with the property.'],
-        options: ['They only showed us options that actually fit our budget instead of wasting our time.',
-          'There was no pressure at any point; they let us take our own decision.',
-          'They were honest about which properties were not worth seeing, which saved us weeks.'],
-        support: ['Even after the registry they helped with possession and the mutation work.',
-          'They stayed available after the deal was done for the remaining formalities.',
-          'Follow-up after the sale was just as good as before it.'],
-        area: ['Their knowledge of the area was really useful; they told us honestly which pockets to avoid.',
-          'They know {loc} well and explained the pros and cons of each society honestly.',
-          'They gave us a very realistic picture of what {loc} is like to actually live in.'],
-        responsive: ['Whenever we called or messaged, we got a reply the same day.',
-          'They were reachable on WhatsApp throughout and answered every small doubt.',
-          'Every question we had was answered patiently, however basic it was.']
-      }
-    },
-    hinglish: {
-      openers: [
-        '{brand} se humne {loc} mein {type} liya aur poora process kaafi smooth raha.',
-        'Humein {loc} mein {type} dhundhne mein {brand} ne bahut help ki.',
-        '{loc} mein {type} lene ke liye kaafi jagah dekhi, phir {brand} se baat hui.',
-        'Recently {brand} ke through {loc} mein ek {type} finalise kiya.',
-        'Humne {loc} mein {type} {brand} se liya hai aur experience acha raha.',
-        '{brand} ki help se {loc} mein apna {type} mil gaya.'
-      ],
-      closers: [
-        '{loc} mein property dhundh rahe ho to inse zaroor baat karna.',
-        'Recommend karunga, especially agar {loc} area dekh rahe ho.',
-        'Overall acha experience raha, thank you {agent}.',
-        'Bhiwadi mein property ke liye achi team hai.',
-        'Aage bhi zarurat padi to inhi se lenge.',
-        'Thanks {agent}, sab kuch aasan kar diya aapne.'
-      ],
-      benefits: {
-        paperwork: ['Registry aur paperwork ka pura kaam inhone khud sambhala, humein bhaag-daud nahi karni padi.',
-          'Saare documents aur registry ka process inki team ne handle kiya.'],
-        price: ['Rate bhi humare budget mein negotiate karwa diya.',
-          'Jo final price laga wo baaki jagah se kaafi behtar tha.'],
-        legal: ['Paise dene se pehle saare papers check karwaye, isse bharosa ban gaya.',
-          'Title aur approvals pehle verify kiye aur har paper samjhaya bhi.'],
-        fast: ['Site visit se registry tak sab kuch kuch hi hafton mein ho gaya.',
-          'Kaam jaldi hua par kahin bhi jaldbaazi feel nahi hui.'],
-        transparent: ['Koi hidden charge nahi tha, jo shuru mein bataya wahi final laga.',
-          'Har cost pehle se clear thi, end mein koi surprise nahi.'],
-        loan: ['Home loan ki file aur bank ka kaam bhi inhone karwa diya.',
-          'Loan process mein bhi puri help ki, bank se khud coordinate kiya.'],
-        options: ['Sirf wahi property dikhayi jo budget mein thi, time waste nahi kiya.',
-          'Kisi bhi tarah ka pressure nahi dala, decision humara hi raha.'],
-        support: ['Registry ke baad possession aur mutation mein bhi help ki.',
-          'Deal ke baad bhi baaki formalities ke liye available rahe.'],
-        area: ['{loc} ka area inhe ache se pata hai, kaunsi jagah lena sahi hai ye saaf bataya.',
-          'Har society ke pros aur cons honestly bataye.'],
-        responsive: ['Jab bhi call ya message kiya, usi din reply mila.',
-          'WhatsApp par hamesha available rahe aur chhoti se chhoti baat samjhai.']
-      }
-    },
-    hi: {
-      openers: [
-        'हमने {brand} के माध्यम से {loc} में {type} लिया और पूरी प्रक्रिया बहुत आसान रही।',
-        '{loc} में {type} खोजने में {brand} ने काफी मदद की।',
-        'काफी समय से {loc} में {type} देख रहे थे, फिर {brand} से बात हुई।',
-        'हाल ही में {brand} के ज़रिए {loc} में एक {type} फाइनल किया।',
-        '{brand} की मदद से {loc} में हमें अपना {type} मिल गया।'
-      ],
-      closers: [
-        'अगर आप {loc} में प्रॉपर्टी देख रहे हैं तो इनसे ज़रूर बात करें।',
-        'भिवाड़ी में प्रॉपर्टी के लिए भरोसेमंद टीम है।',
-        'कुल मिलाकर अच्छा अनुभव रहा, धन्यवाद {agent}।',
-        'आगे भी ज़रूरत पड़ी तो इन्हीं से लेंगे।',
-        '{loc} के आसपास खोज रहे लोगों को सुझाव दूंगा।'
-      ],
-      benefits: {
-        paperwork: ['रजिस्ट्री और कागज़ी कार्यवाही पूरी इनकी टीम ने संभाली, हमें दौड़-भाग नहीं करनी पड़ी।',
-          'सारे दस्तावेज़ और रजिस्ट्री का काम इन्होंने खुद कराया।'],
-        price: ['रेट भी हमारे बजट में नेगोशिएट करा दिया।',
-          'जो अंतिम कीमत तय हुई वह बाकी जगहों से बेहतर थी।'],
-        legal: ['पैसे देने से पहले सारे कागज़ जांचे गए, जिससे भरोसा बना।',
-          'टाइटल और अप्रूवल पहले जांचे और हर दस्तावेज़ समझाया भी।'],
-        fast: ['साइट विज़िट से रजिस्ट्री तक सब कुछ कुछ ही हफ्तों में हो गया।',
-          'काम तेज़ी से हुआ लेकिन कहीं भी जल्दबाज़ी नहीं लगी।'],
-        transparent: ['कोई छिपा हुआ चार्ज नहीं था, जो शुरू में बताया वही लगा।',
-          'हर खर्च पहले से साफ था, अंत में कोई सरप्राइज़ नहीं।'],
-        loan: ['होम लोन की फाइल और बैंक का काम भी इन्होंने करा दिया।',
-          'लोन प्रक्रिया में भी पूरी मदद की और बैंक से खुद समन्वय किया।'],
-        options: ['सिर्फ वही प्रॉपर्टी दिखाई जो बजट में थी, समय बर्बाद नहीं किया।',
-          'किसी तरह का दबाव नहीं डाला, निर्णय हमारा ही रहा।'],
-        support: ['रजिस्ट्री के बाद पज़ेशन और म्यूटेशन में भी मदद की।',
-          'सौदे के बाद भी बाकी औपचारिकताओं के लिए उपलब्ध रहे।'],
-        area: ['{loc} का इलाका इन्हें अच्छे से पता है, कहां लेना सही है यह साफ बताया।',
-          'हर सोसाइटी के फायदे और कमियां ईमानदारी से बताईं।'],
-        responsive: ['जब भी कॉल या मैसेज किया, उसी दिन जवाब मिला।',
-          'व्हाट्सएप पर हमेशा उपलब्ध रहे और हर छोटी बात समझाई।']
-      }
-    }
-  };
-
-  // The wrapper message that actually goes to the buyer.
   var ASK = {
     en: {
       intro: 'Hi {name}, it was a pleasure helping you with the {type} in {loc}!',
-      body: 'If you have 60 seconds, a quick Google review would mean a lot to our small team:\n{link}\n\nI know you are busy settling in, so I have drafted a couple of options based on our work together. Feel free to copy one, change it however you like, or write your own — whatever feels right to you.',
-      outro: 'Thank you again, and do call me any time you need anything.',
-      question: 'Hi {name}, it was a pleasure helping you with the {type} in {loc}!\n\nIf you have a minute, a Google review would really help our small team:\n{link}\n\nNo need to think about what to write — answering these three in your own words is perfect:\n1. What did you buy and in which area?\n2. What was the most helpful part of working with us?\n3. Would you suggest us to someone else looking there?\n\nThank you again!'
+      body: 'If you have 60 seconds, a quick Google review would mean a lot to our small team:\n{link}\n\nI know you are busy settling in, so I have written out a couple of options based on our work together. Copy one, change it however you like, or write your own. Whatever feels right to you.',
+      outro: 'Thank you again, and call me any time you need anything.',
+      question: 'Hi {name}, it was a pleasure helping you with the {type} in {loc}!\n\nIf you have a minute, a Google review would really help our small team:\n{link}\n\nNo need to think about what to write. Answering these three in your own words is perfect:\n1. What did you buy and in which area?\n2. What was the most helpful part of working with us?\n3. Would you suggest us to someone else looking there?\n\nThank you again!'
     },
     hinglish: {
       intro: 'Hi {name}, aapke {loc} wale {type} mein help karke acha laga!',
-      body: 'Agar 60 second mile to ek chhota sa Google review humari choti si team ke liye bahut matter karta hai:\n{link}\n\nAap abhi shift hone mein busy honge, isliye humne 2 option likh diye hain. Inme se koi copy kar lijiye, apne hisaab se badal lijiye, ya apne shabdon mein likh dijiye — jaisa aapko theek lage.',
-      outro: 'Thank you, aur kabhi bhi kuch bhi zarurat ho to call kar lijiyega.',
+      body: 'Agar 60 second mile to ek chhota sa Google review humari choti si team ke liye bahut matter karta hai:\n{link}\n\nAap abhi shift hone mein busy honge, isliye maine 2 option likh diye hain. Inme se koi copy kar lijiye, apne hisaab se badal lijiye, ya apne shabdon mein likh dijiye. Jaisa aapko theek lage.',
+      outro: 'Thank you, aur kabhi bhi kuch zarurat ho to call kar lijiyega.',
       question: 'Hi {name}, aapke {loc} wale {type} mein help karke acha laga!\n\nAgar ek minute mile to Google review humari team ke liye bahut helpful hoga:\n{link}\n\nSochne ki zarurat nahi, bas apne shabdon mein in teen baaton ka jawab likh dijiye:\n1. Kya liya aur kis area mein?\n2. Humare saath kaam karne mein sabse acha kya laga?\n3. Kya kisi aur ko recommend karenge?\n\nThank you!'
     },
     hi: {
       intro: 'नमस्ते {name}, {loc} में आपके {type} में मदद करके अच्छा लगा!',
-      body: 'अगर एक मिनट मिले तो एक छोटा सा गूगल रिव्यू हमारी छोटी टीम के लिए बहुत मायने रखता है:\n{link}\n\nआप अभी शिफ्टिंग में व्यस्त होंगे, इसलिए हमने दो विकल्प लिख दिए हैं। इनमें से कोई कॉपी कर लीजिए, अपने हिसाब से बदल लीजिए, या अपने शब्दों में लिख दीजिए — जैसा आपको ठीक लगे।',
+      body: 'अगर एक मिनट मिले तो एक छोटा सा गूगल रिव्यू हमारी छोटी टीम के लिए बहुत मायने रखता है:\n{link}\n\nआप अभी शिफ्टिंग में व्यस्त होंगे, इसलिए मैंने दो विकल्प लिख दिए हैं। इनमें से कोई कॉपी कर लीजिए, अपने हिसाब से बदल लीजिए, या अपने शब्दों में लिख दीजिए। जैसा आपको ठीक लगे।',
       outro: 'धन्यवाद, और कभी भी कोई ज़रूरत हो तो कॉल कर लीजिएगा।',
       question: 'नमस्ते {name}, {loc} में आपके {type} में मदद करके अच्छा लगा!\n\nअगर एक मिनट मिले तो गूगल रिव्यू हमारी टीम के लिए बहुत मददगार होगा:\n{link}\n\nसोचने की ज़रूरत नहीं, बस अपने शब्दों में इन तीन बातों का जवाब लिख दीजिए:\n1. क्या लिया और किस इलाके में?\n2. हमारे साथ काम करने में सबसे अच्छा क्या लगा?\n3. क्या किसी और को सुझाएंगे?\n\nधन्यवाद!'
     }
   };
 
+  // ── Memory ──────────────────────────────────────────────────────────────
+  // usedIds is the heart of the no-repeat guarantee: a slot id like "en|opener|3" or
+  // "hi|b:legal|c0" goes in the moment a draft is actually sent, and generation never
+  // offers a used id again on any device that has imported this memory.
+  var MEM;
+  function blankMem() {
+    return { v: 2, log: [], usedIds: {}, external: [], custom: { en: {}, hinglish: {}, hi: {} } };
+  }
+  function loadMem() {
+    var m;
+    try { m = JSON.parse(localStorage.getItem(MEM_KEY) || 'null'); } catch (e) { m = null; }
+    if (!m) {
+      m = blankMem();
+      // Carry over anything logged by the first version of this tool.
+      try {
+        var old = JSON.parse(localStorage.getItem(OLD_KEY) || '[]');
+        if (old.length) { m.log = old; old.forEach(function (e) { (e.drafts || []).forEach(function (d) { m.external.push(d); }); }); }
+      } catch (e) {}
+    }
+    if (!m.custom) m.custom = { en: {}, hinglish: {}, hi: {} };
+    return m;
+  }
+  function saveMem() { try { localStorage.setItem(MEM_KEY, JSON.stringify(MEM)); } catch (e) { toast('Storage full, export your memory'); } }
+  MEM = loadMem();
+
+  // Base bank plus anything added through the UI, addressed by a stable id.
+  function slotList(lang, slot) {
+    var base = slot === 'opener' ? BANK[lang].openers
+      : slot === 'closer' ? BANK[lang].closers
+      : (BANK[lang].benefits[slot.slice(2)] || []);
+    var custom = (MEM.custom[lang] || {})[slot] || [];
+    var out = [];
+    base.forEach(function (t, i) { out.push({ id: lang + '|' + slot + '|' + i, text: t }); });
+    custom.forEach(function (t, i) { out.push({ id: lang + '|' + slot + '|c' + i, text: t }); });
+    return out;
+  }
+  var fresh = function (item) { return !MEM.usedIds[item.id]; };
+  function freshCount(lang, slot) { return slotList(lang, slot).filter(fresh).length; }
+
   // ── Helpers ─────────────────────────────────────────────────────────────
-  // Seeded PRNG: one press of Generate stays internally consistent across the three
-  // drafts, while Regenerate produces a genuinely different combination.
   function rng(seed) {
     var s = seed >>> 0;
     return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
@@ -345,67 +314,150 @@
     return a;
   }
   function fill(s, v) {
-    // Tidy up the gaps an empty {var} leaves behind — but only spaces and tabs, never
-    // newlines: the same function fills the multi-paragraph WhatsApp message, and
-    // collapsing \n there glues the review link to the paragraph after it.
+    // Tidy the gap an empty {var} leaves behind, but only spaces and tabs. The same
+    // function fills the multi-paragraph WhatsApp message, where collapsing newlines
+    // would glue the review link to the paragraph after it.
     return String(s).replace(/\{(\w+)\}/g, function (m, k) { return v[k] == null ? '' : v[k]; })
       .replace(/[ \t]{2,}/g, ' ').replace(/[ \t]+([.,!।])/g, '$1').trim();
   }
-  // Word-set overlap, used both between the three drafts and against every review already
-  // sent — two reviews sharing most of their words look coordinated to Google.
   function tokens(s) {
     var out = {}, parts = String(s).toLowerCase().replace(/[^\wऀ-ॿ\s]/g, ' ').split(/\s+/);
     for (var i = 0; i < parts.length; i++) if (parts[i].length > 3) out[parts[i]] = 1;
     return out;
   }
   function similarity(a, b) {
-    var A = tokens(a), B = tokens(b), inter = 0, k, na = 0, nb = 0;
+    var A = tokens(a), B = tokens(b), inter = 0, na = 0, nb = 0, k;
     for (k in A) { na++; if (B[k]) inter++; }
     for (k in B) nb++;
     if (!na || !nb) return 0;
     return inter / (na + nb - inter);
   }
-  function loadLog() { try { return JSON.parse(localStorage.getItem(LOG_KEY) || '[]'); } catch (e) { return []; } }
-  function saveLog(l) { try { localStorage.setItem(LOG_KEY, JSON.stringify(l)); } catch (e) {} }
+  // Worst overlap against everything that has ever gone out, plus anything already on
+  // the Google profile.
+  function worstPast(text) {
+    var worst = { score: 0, who: '' }, i, j;
+    for (i = 0; i < MEM.log.length; i++) {
+      var e = MEM.log[i], ds = e.drafts || [];
+      for (j = 0; j < ds.length; j++) {
+        var s = similarity(text, ds[j]);
+        if (s > worst.score) { worst.score = s; worst.who = e.name || 'a past client'; }
+      }
+    }
+    for (i = 0; i < MEM.external.length; i++) {
+      var s2 = similarity(text, MEM.external[i]);
+      if (s2 > worst.score) { worst.score = s2; worst.who = 'a review already on Google'; }
+    }
+    return worst;
+  }
   function toast(msg) {
     var t = $('toast'); t.textContent = msg; t.style.display = 'block';
-    setTimeout(function () { t.style.display = 'none'; }, 1500);
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { t.style.display = 'none'; }, 2200);
   }
   function copyText(text) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { toast('Copied ✅'); });
+      navigator.clipboard.writeText(text).then(function () { toast('Copied'); });
     } else {
       var ta = document.createElement('textarea');
       ta.value = text; document.body.appendChild(ta); ta.select();
-      document.execCommand('copy'); document.body.removeChild(ta); toast('Copied ✅');
+      document.execCommand('copy'); document.body.removeChild(ta); toast('Copied');
     }
   }
+  function phoneDigits() {
+    var p = $('f-phone').value.replace(/\D/g, '');
+    if (p.length === 10) return '91' + p;
+    if (p.length === 12 && p.indexOf('91') === 0) return p;
+    if (p.length === 11 && p.charAt(0) === '0') return '91' + p.slice(1);
+    return '';
+  }
 
-  // ── Build the static bits of the form ───────────────────────────────────
+  // ── Static form bits ────────────────────────────────────────────────────
   function options(listId, values) {
     var dl = $(listId);
     values.forEach(function (v) { var o = document.createElement('option'); o.value = v; dl.appendChild(o); });
   }
   options('loc-list', LOCALITIES);
   options('type-list', TYPES);
+
+  var chipEls = {};
   BENEFITS.forEach(function (b) {
     var l = document.createElement('label');
     l.className = 'chip';
     var cb = document.createElement('input');
     cb.type = 'checkbox'; cb.className = 'f-benefit'; cb.value = b[0];
-    cb.addEventListener('change', function () { l.className = cb.checked ? 'chip on' : 'chip'; });
+    cb.addEventListener('change', function () { paintChips(); renderMeter(); });
     var sp = document.createElement('span');
     sp.textContent = b[1];
     l.appendChild(cb); l.appendChild(sp);
     $('benefit-chips').appendChild(l);
+    chipEls[b[0]] = { label: l, cb: cb, span: sp };
   });
-  $('link-echo').textContent = REVIEW_LINK;
+
+  var slotSel = $('c-slot');
+  [['opener', 'Opening line'], ['closer', 'Closing line']].concat(
+    BENEFITS.map(function (b) { return ['b:' + b[0], 'Benefit — ' + b[1]]; })
+  ).forEach(function (o) {
+    var opt = document.createElement('option');
+    opt.value = o[0]; opt.textContent = o[1];
+    slotSel.appendChild(opt);
+  });
+
+  function paintChips() {
+    var lang = $('f-lang').value;
+    BENEFITS.forEach(function (b) {
+      var c = chipEls[b[0]], left = freshCount(lang, 'b:' + b[0]);
+      c.label.className = 'chip' + (c.cb.checked ? ' on' : '') + (left === 0 ? ' dry' : '');
+      c.span.textContent = b[1] + ' (' + left + ')';
+    });
+  }
+
+  // ── Capacity meter ──────────────────────────────────────────────────────
+  function bar(name, left, total) {
+    var pct = total ? Math.round((left / total) * 100) : 0;
+    var cls = left === 0 ? 'out' : pct <= 30 ? 'low' : '';
+    return '<div class="bar"><span>' + name + '</span><span class="track"><span class="fill ' + cls +
+      '" style="width:' + pct + '%"></span></span><span>' + left + ' of ' + total + '</span></div>';
+  }
+  function renderMeter() {
+    var lang = $('f-lang').value;
+    var chosen = [].slice.call(document.querySelectorAll('.f-benefit:checked')).map(function (c) { return c.value; });
+    var op = freshCount(lang, 'opener'), opT = slotList(lang, 'opener').length;
+    var cl = freshCount(lang, 'closer'), clT = slotList(lang, 'closer').length;
+    var html = '<div class="bars">' + bar('Opening lines', op, opT) + bar('Closing lines', cl, clT);
+    var benefitLeft = 0;
+    (chosen.length ? chosen : []).forEach(function (k) {
+      var l = freshCount(lang, 'b:' + k), t = slotList(lang, 'b:' + k).length;
+      benefitLeft += l;
+      html += bar(BENEFIT_LABEL[k], l, t);
+    });
+    html += '</div>';
+    // One sent review burns one opener, one closer and one or two benefit lines, so the
+    // scarcest slot is the true ceiling.
+    var caps = [op, cl];
+    if (chosen.length) caps.push(benefitLeft);
+    var ceiling = Math.min.apply(null, caps);
+    var lead = ceiling === 0
+      ? '<b style="color:#ff8f8f">This language is out of unused lines.</b> Nothing will be generated until you add your own below or switch language. Wording is never repeated.'
+      : ceiling <= 3
+        ? '<b style="color:#ffc46b">' + ceiling + ' more option' + (ceiling > 1 ? 's' : '') + '</b> can be sent in this language before you must add new lines.'
+        : '<b>' + ceiling + ' more options</b> can be sent in this language before the bank needs new lines.';
+    // Worth spelling out: two ticked options cost two openers and two closers, so sending
+    // three every time drains the bank three times as fast.
+    $('meter').innerHTML = lead + ' Each option you actually send uses up one opening line, one closing line and a benefit line.' + html;
+  }
 
   // ── Generation ──────────────────────────────────────────────────────────
   var state = null;
 
-  function generate(seed) {
-    var lang = $('f-lang').value, bank = BANK[lang];
+  // Fresh lines only. There is deliberately no fallback to spent lines: a draft that
+  // cannot be built from unused wording is not built at all. Refusing to generate is the
+  // only version of "never repeat" that actually holds once the bank runs low.
+  function take(lang, slot, n, r) {
+    return shuffled(slotList(lang, slot).filter(fresh), r).slice(0, n);
+  }
+
+  function build(seed) {
+    var lang = $('f-lang').value;
     var chosen = [].slice.call(document.querySelectorAll('.f-benefit:checked')).map(function (c) { return c.value; });
     var vars = {
       brand: BRAND,
@@ -415,49 +467,89 @@
     };
     var quote = $('f-quote').value.trim();
     var r = rng(seed);
-    var openers = shuffled(bank.openers, r), closers = shuffled(bank.closers, r);
-    var pools = {};
-    chosen.forEach(function (k) { pools[k] = shuffled(bank.benefits[k] || [], r); });
 
-    // 3, 4, 3 sentences — varied length reads more human than three drafts of one shape.
-    var shapes = [1, 2, 1], drafts = [], i, b;
-    for (i = 0; i < 3; i++) {
-      var parts = [fill(openers[i % openers.length], vars)];
-      var n = Math.min(shapes[i], chosen.length);
-      for (b = 0; b < n; b++) {
-        var key = chosen[(i + b) % chosen.length], pool = pools[key];
-        if (pool && pool.length) parts.push(fill(pool[i % pool.length], vars));
-      }
-      // The client's own line goes into one draft only — it is the single most authentic
-      // sentence available and repeating it across all three would waste it.
-      if (quote && i === 1) parts.push(quote.replace(/^["']|["']$/g, ''));
-      parts.push(fill(closers[i % closers.length], vars));
-      drafts.push(parts.join(' '));
+    // Every review costs one opening line, one closing line and at least one benefit
+    // line, so the scarcest of the three decides how many drafts can exist at all.
+    var openers = take(lang, 'opener', 3, r), closers = take(lang, 'closer', 3, r);
+    var pools = {}, totalBenefit = 0;
+    chosen.forEach(function (k) {
+      pools[k] = take(lang, 'b:' + k, 6, r);
+      totalBenefit += pools[k].length;
+    });
+    var n = Math.min(3, openers.length, closers.length, totalBenefit);
+    if (n < 1) {
+      return { empty: true, lang: lang, short: {
+        opener: openers.length, closer: closers.length, benefit: totalBenefit
+      } };
     }
-    return { vars: vars, drafts: drafts, lang: lang, benefits: chosen };
+
+    // The middle draft takes a second benefit line when one is going spare, so the three
+    // options differ in length the way real reviews do.
+    var order = [], i, b;
+    chosen.forEach(function (k) { if (pools[k].length) order.push(k); });
+    var spare = totalBenefit - n;
+    var drafts = [], meta = [], turn = 0;
+    for (i = 0; i < n; i++) {
+      var ids = [openers[i].id], parts = [fill(openers[i].text, vars)];
+      var want = (i === 1 && spare > 0) ? 2 : 1;
+      for (b = 0; b < want; b++) {
+        // Round-robin across the ticked benefits so one topic does not dominate.
+        var tries = 0, item = null;
+        while (tries < order.length && !item) {
+          var key = order[turn % order.length];
+          turn++; tries++;
+          if (pools[key].length) item = pools[key].shift();
+        }
+        if (item) { ids.push(item.id); parts.push(fill(item.text, vars)); if (b === 1) spare--; }
+      }
+      // The client's own words go into one draft only. It is the most authentic sentence
+      // available and repeating it across all three would waste it.
+      if (quote && i === Math.min(1, n - 1)) parts.push(quote.replace(/^["']|["']$/g, ''));
+      ids.push(closers[i].id);
+      parts.push(fill(closers[i].text, vars));
+      drafts.push(parts.join(' '));
+      meta.push(ids);
+    }
+    return { vars: vars, drafts: drafts, meta: meta, lang: lang, benefits: chosen, short: n < 3 };
   }
 
-  function checkDraft(text, vars, siblings) {
-    var words = text.trim().split(/\s+/).length;
-    var log = loadLog(), worstPast = 0, worstName = '';
-    log.forEach(function (e) {
-      (e.drafts || []).forEach(function (d) {
-        var s = similarity(text, d);
-        if (s > worstPast) { worstPast = s; worstName = e.name || 'a past client'; }
+  // Try a few seeds and keep the set with the least resemblance to anything already out
+  // there. With sentence-level exclusion this almost always passes first try; the retry
+  // matters when reviews pasted in from the profile happen to use similar words.
+  function generate(seed) {
+    var best = null, i;
+    for (i = 0; i < 25; i++) {
+      var cand = build(seed + i * 7919);
+      if (cand.empty) return cand;
+      var worst = 0;
+      cand.drafts.forEach(function (d) { var w = worstPast(d).score; if (w > worst) worst = w; });
+      cand.drafts.forEach(function (d, j) {
+        cand.drafts.forEach(function (o, k) { if (j !== k) { var s = similarity(d, o); if (s > worst) worst = s; } });
       });
-    });
-    var worstSib = 0;
-    siblings.forEach(function (s) { var v = similarity(text, s); if (v > worstSib) worstSib = v; });
+      if (!best || worst < best.worst) { best = cand; best.worst = worst; }
+      if (worst < SIM_LIMIT) break;
+    }
+    return best;
+  }
+
+  function checkDraft(text, i) {
+    var words = text.trim().split(/\s+/).length;
+    var past = worstPast(text);
+    var sib = 0;
+    state.drafts.forEach(function (o, j) { if (j !== i) { var s = similarity(text, o); if (s > sib) sib = s; } });
     var lc = text.toLowerCase();
-    var locKey = vars.loc.toLowerCase().split(',')[0].trim();
+    var locKey = state.vars.loc.toLowerCase().split(',')[0].trim();
     var hasLoc = locKey && lc.indexOf(locKey) !== -1;
-    var hasType = vars.type && lc.indexOf(vars.type.toLowerCase()) !== -1;
+    var hasType = state.vars.type && lc.indexOf(state.vars.type.toLowerCase()) !== -1;
+    var everSent = state.meta[i].every(function (id) { return MEM.usedIds[id]; });
     return [
-      { ok: words >= 22 && words <= 90, label: words + ' words' + (words > 90 ? ' (long)' : words < 22 ? ' (thin)' : '') },
+      { ok: words >= 20 && words <= 85, label: words + ' words' + (words > 85 ? ' (long)' : words < 20 ? ' (thin)' : '') },
       { ok: !!hasLoc, label: hasLoc ? 'locality named' : 'locality missing' },
       { ok: !!hasType, label: hasType ? 'property type named' : 'property type missing' },
-      { ok: worstSib < 0.45, label: 'vs other drafts ' + Math.round(worstSib * 100) + '%' },
-      { ok: worstPast < 0.45, label: worstPast < 0.05 ? 'nothing like past reviews' : 'vs ' + worstName + ' ' + Math.round(worstPast * 100) + '%' }
+      { ok: !everSent, bad: everSent, label: everSent ? 'REUSED WORDING' : 'never sent before' },
+      { ok: sib < SIM_LIMIT, label: 'vs other drafts ' + Math.round(sib * 100) + '%' },
+      { ok: past.score < SIM_LIMIT, bad: past.score >= 0.6,
+        label: past.score < 0.05 ? 'unlike anything sent' : Math.round(past.score * 100) + '% like ' + past.who }
     ];
   }
 
@@ -498,11 +590,10 @@
       function refresh() {
         state.drafts[i] = ta.value;
         checks.textContent = '';
-        var others = state.drafts.filter(function (_, j) { return j !== i; });
-        checkDraft(ta.value, state.vars, others).forEach(function (c) {
+        checkDraft(ta.value, i).forEach(function (c) {
           var s = document.createElement('span');
-          s.className = c.ok ? 'ok' : 'warn';
-          s.textContent = (c.ok ? '✓ ' : '! ') + c.label;
+          s.className = c.bad ? 'bad' : c.ok ? 'ok' : 'warn';
+          s.textContent = (c.bad ? '✗ ' : c.ok ? '✓ ' : '! ') + c.label;
           checks.appendChild(s);
         });
         buildAsk();
@@ -516,63 +607,123 @@
     });
   }
 
+  function includedIndexes() {
+    var out = [], cards = document.querySelectorAll('#drafts .draft'), i;
+    for (i = 0; i < cards.length; i++) if (cards[i].querySelector('.f-include').checked) out.push(i);
+    return out;
+  }
+
   function buildAsk(mode) {
     if (!state) return;
+    if (mode) state.mode = mode;
     var t = ASK[state.lang];
     var name = $('f-name').value.trim() || (state.lang === 'hi' ? 'जी' : 'there');
     var v = { name: name, type: state.vars.type, loc: state.vars.loc, link: REVIEW_LINK };
 
-    if (mode === 'question') {
+    if (state.mode === 'question') {
       $('ask-text').value = fill(t.question, v);
     } else {
-      var chosen = [];
-      var cards = document.querySelectorAll('#drafts .draft');
-      for (var i = 0; i < cards.length; i++) {
-        if (cards[i].querySelector('.f-include').checked) chosen.push(state.drafts[i]);
-      }
-      var opts = chosen.map(function (d, i) { return 'Option ' + (i + 1) + ':\n' + d; }).join('\n\n');
+      var opts = includedIndexes().map(function (idx, n) { return 'Option ' + (n + 1) + ':\n' + state.drafts[idx]; }).join('\n\n');
       $('ask-text').value = [fill(t.intro, v), fill(t.body, v), opts, t.outro]
         .filter(function (x) { return x; }).join('\n\n');
     }
-    var phone = $('f-phone').value.replace(/\D/g, '');
-    var to = phone.length === 10 ? '91' + phone : phone;
-    $('wa-link').href = 'https://wa.me/' + to + '?text=' + encodeURIComponent($('ask-text').value);
+    var to = phoneDigits();
+    $('send-to').textContent = to ? '+' + to : 'the client';
+    $('btn-send').className = 'btn btn-wa' + (to ? '' : ' off');
+  }
+
+  // ── Send: opens WhatsApp and retires the wording in the same click ───────
+  function send() {
+    if (!state) return;
+    var to = phoneDigits();
+    if (!to) { toast('Enter the client WhatsApp number first'); $('f-phone').focus(); return; }
+
+    var sentIdx = state.mode === 'question' ? [] : includedIndexes();
+    if (state.mode !== 'question' && !sentIdx.length) { toast('Tick at least one draft to send'); return; }
+
+    // Belt and braces. Generation already refuses to build on spent lines, so this only
+    // fires if the same memory was used in two tabs at once.
+    var stale = sentIdx.filter(function (i) {
+      return state.meta[i].some(function (id) { return MEM.usedIds[id]; });
+    });
+    if (stale.length) {
+      toast('Option ' + (stale[0] + 1) + ' uses wording already sent. Press "Different wording" first.');
+      return;
+    }
+
+    // Retire every sentence in every draft that is actually going out. Drafts left
+    // unticked stay in the bank for the next client.
+    sentIdx.forEach(function (i) {
+      state.meta[i].forEach(function (id) { MEM.usedIds[id] = 1; });
+    });
+    MEM.log.push({
+      date: new Date().toISOString().slice(0, 10),
+      time: new Date().toTimeString().slice(0, 5),
+      name: $('f-name').value.trim(),
+      phone: to,
+      loc: state.vars.loc,
+      type: state.vars.type,
+      lang: state.lang,
+      benefits: state.benefits.join('|'),
+      mode: state.mode === 'question' ? 'question' : 'drafts',
+      drafts: sentIdx.map(function (i) { return state.drafts[i]; })
+    });
+    saveMem();
+    renderLog(); renderMeter(); paintChips();
+
+    window.open('https://wa.me/' + to + '?text=' + encodeURIComponent($('ask-text').value), '_blank');
+    toast(sentIdx.length ? 'Logged. ' + sentIdx.length + ' draft(s) retired from the bank.' : 'Logged.');
   }
 
   // ── Log ─────────────────────────────────────────────────────────────────
   function renderLog() {
-    var log = loadLog(), out = $('log-out');
+    var out = $('log-out');
     out.textContent = '';
-    if (!log.length) {
+    if (!MEM.log.length) {
       var p = document.createElement('p');
       p.className = 'hint'; p.style.margin = '0';
-      p.textContent = 'Nothing logged yet.';
+      p.textContent = 'Nothing sent yet.';
       out.appendChild(p);
-      return;
+    } else {
+      var table = document.createElement('table');
+      var head = document.createElement('tr');
+      ['Date', 'Client', 'Locality', 'Type', 'Sent', ''].forEach(function (h) {
+        var th = document.createElement('th'); th.textContent = h; head.appendChild(th);
+      });
+      table.appendChild(head);
+      MEM.log.slice().reverse().forEach(function (e, revIdx) {
+        var tr = document.createElement('tr');
+        [e.date, e.name, e.loc, e.type, e.mode === 'question' ? 'question' : (e.drafts || []).length + ' drafts']
+          .forEach(function (val) { var td = document.createElement('td'); td.textContent = val || '—'; tr.appendChild(td); });
+        var td = document.createElement('td');
+        var del = document.createElement('button');
+        del.type = 'button'; del.className = 'btn btn-sm'; del.textContent = 'Remove';
+        // Removing a row deliberately does NOT release its sentences. Those words are out
+        // in the world whether or not the row is on screen.
+        del.addEventListener('click', function () {
+          MEM.log.splice(MEM.log.length - 1 - revIdx, 1);
+          saveMem(); renderLog();
+        });
+        td.appendChild(del); tr.appendChild(td);
+        table.appendChild(tr);
+      });
+      out.appendChild(table);
     }
-    var table = document.createElement('table');
-    var head = document.createElement('tr');
-    ['Date', 'Client', 'Locality', 'Type', ''].forEach(function (h) {
-      var th = document.createElement('th'); th.textContent = h; head.appendChild(th);
+    var used = 0, k;
+    for (k in MEM.usedIds) used++;
+    var note = document.createElement('p');
+    note.className = 'hint';
+    note.style.margin = '10px 0 0';
+    note.textContent = used + ' sentences retired · ' + MEM.log.length + ' clients asked · ' +
+      MEM.external.length + ' existing reviews on record';
+    out.appendChild(note);
+    $('external-count').textContent = MEM.external.length + ' saved';
+    var c = 0;
+    ['en', 'hinglish', 'hi'].forEach(function (l) {
+      var slots = MEM.custom[l] || {};
+      for (var s in slots) c += slots[s].length;
     });
-    table.appendChild(head);
-    log.slice().reverse().forEach(function (e, revIdx) {
-      var tr = document.createElement('tr');
-      [e.date, e.name, e.loc, e.type].forEach(function (val) {
-        var td = document.createElement('td'); td.textContent = val || '—'; tr.appendChild(td);
-      });
-      var td = document.createElement('td');
-      var del = document.createElement('button');
-      del.type = 'button'; del.className = 'btn btn-sm'; del.textContent = 'Remove';
-      del.addEventListener('click', function () {
-        var l = loadLog();
-        l.splice(l.length - 1 - revIdx, 1);
-        saveLog(l); renderLog();
-      });
-      td.appendChild(del); tr.appendChild(td);
-      table.appendChild(tr);
-    });
-    out.appendChild(table);
+    $('custom-count').textContent = c + ' custom lines in the bank';
   }
 
   // ── Wiring ──────────────────────────────────────────────────────────────
@@ -580,11 +731,36 @@
     var missing = [];
     if (!$('f-loc').value.trim()) missing.push('locality');
     if (!$('f-type').value.trim()) missing.push('property type');
+    if (!phoneDigits()) missing.push('a valid WhatsApp number');
     if (!document.querySelectorAll('.f-benefit:checked').length) missing.push('at least one benefit');
     if (!$('f-real').checked) missing.push('the confirmation tick');
     if (missing.length) { $('gen-err').textContent = 'Still needed: ' + missing.join(', ') + '.'; return; }
     $('gen-err').textContent = '';
-    state = generate(seed);
+    var mode = state ? state.mode : null;
+    var next = generate(seed);
+
+    // Out of unused wording: refuse rather than hand over something already sent.
+    if (next.empty) {
+      var dry = [];
+      if (!next.short.opener) dry.push('opening lines');
+      if (!next.short.closer) dry.push('closing lines');
+      if (!next.short.benefit) dry.push('lines for the benefits you ticked');
+      state = null;
+      $('drafts').textContent = '';
+      $('ask-card').hidden = true;
+      $('btn-regen').hidden = true;
+      $('gen-err').textContent = 'No unused ' + dry.join(' or ') + ' left in this language, so nothing was generated. ' +
+        'Nothing here repeats wording a client has already been sent. Tick a different benefit, switch language, ' +
+        'or add new lines under "Add your own lines to the bank".';
+      return;
+    }
+
+    state = next;
+    state.mode = mode === 'question' ? 'question' : 'drafts';
+    if (state.short) {
+      $('gen-err').textContent = 'Only ' + state.drafts.length + ' fresh option' + (state.drafts.length > 1 ? 's' : '') +
+        ' could be built without repeating wording. Add new lines to the bank to get three again.';
+    }
     renderDrafts();
     $('ask-card').hidden = false;
     $('btn-regen').hidden = false;
@@ -594,35 +770,84 @@
   $('btn-gen').addEventListener('click', function () { run(Date.now()); });
   $('btn-regen').addEventListener('click', function () { run(Math.floor(Math.random() * 1e9)); });
   $('btn-question').addEventListener('click', function () { buildAsk('question'); });
+  $('btn-send').addEventListener('click', send);
   $('f-name').addEventListener('input', function () { buildAsk(); });
   $('f-phone').addEventListener('input', function () { buildAsk(); });
+  $('f-lang').addEventListener('change', function () { paintChips(); renderMeter(); });
 
   [].slice.call(document.querySelectorAll('[data-copy]')).forEach(function (btn) {
     btn.addEventListener('click', function () { copyText($(btn.getAttribute('data-copy')).value); });
   });
 
-  $('btn-log').addEventListener('click', function () {
-    if (!state) return;
-    var log = loadLog();
-    log.push({
-      date: new Date().toISOString().slice(0, 10),
-      name: $('f-name').value.trim(),
-      phone: $('f-phone').value.trim(),
-      loc: state.vars.loc,
-      type: state.vars.type,
-      benefits: state.benefits.join('|'),
-      drafts: state.drafts
-    });
-    saveLog(log); renderLog(); toast('Logged ✅');
+  $('btn-external').addEventListener('click', function () {
+    var raw = $('f-external').value.split(/\n\s*\n|\n/).map(function (s) { return s.trim(); })
+      .filter(function (s) { return s.length > 15; });
+    if (!raw.length) { toast('Nothing to save'); return; }
+    raw.forEach(function (t) { if (MEM.external.indexOf(t) === -1) MEM.external.push(t); });
+    saveMem(); renderLog(); $('f-external').value = '';
+    toast(raw.length + ' existing reviews saved');
+  });
+
+  $('btn-custom').addEventListener('click', function () {
+    var lang = $('c-lang').value, slot = $('c-slot').value;
+    var lines = $('c-text').value.split('\n').map(function (s) { return s.trim(); })
+      .filter(function (s) { return s.length > 10; });
+    if (!lines.length) { toast('Write at least one line'); return; }
+    if (!MEM.custom[lang]) MEM.custom[lang] = {};
+    if (!MEM.custom[lang][slot]) MEM.custom[lang][slot] = [];
+    lines.forEach(function (l) { MEM.custom[lang][slot].push(l); });
+    saveMem(); $('c-text').value = '';
+    paintChips(); renderMeter(); renderLog();
+    toast(lines.length + ' line(s) added to the bank');
+  });
+
+  $('btn-export').addEventListener('click', function () {
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(MEM, null, 1)], { type: 'application/json' }));
+    a.download = 'review-memory-' + new Date().toISOString().slice(0, 10) + '.json';
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+  });
+
+  $('btn-import').addEventListener('click', function () { $('file-import').click(); });
+  $('file-import').addEventListener('change', function (ev) {
+    var f = ev.target.files[0];
+    if (!f) return;
+    var fr = new FileReader();
+    fr.onload = function () {
+      var inc;
+      try { inc = JSON.parse(fr.result); } catch (e) { toast('That file is not valid memory'); return; }
+      if (!inc || !inc.usedIds) { toast('That file is not valid memory'); return; }
+      // Merge, never replace: the union of two devices is what keeps both honest.
+      var k;
+      for (k in inc.usedIds) MEM.usedIds[k] = 1;
+      (inc.log || []).forEach(function (e) {
+        var dup = MEM.log.some(function (x) { return x.date === e.date && x.phone === e.phone && x.name === e.name; });
+        if (!dup) MEM.log.push(e);
+      });
+      (inc.external || []).forEach(function (t) { if (MEM.external.indexOf(t) === -1) MEM.external.push(t); });
+      ['en', 'hinglish', 'hi'].forEach(function (l) {
+        var s = (inc.custom || {})[l] || {};
+        for (var slot in s) {
+          if (!MEM.custom[l]) MEM.custom[l] = {};
+          if (!MEM.custom[l][slot]) MEM.custom[l][slot] = [];
+          s[slot].forEach(function (line) { if (MEM.custom[l][slot].indexOf(line) === -1) MEM.custom[l][slot].push(line); });
+        }
+      });
+      MEM.log.sort(function (a, b) { return (a.date || '') < (b.date || '') ? -1 : 1; });
+      saveMem(); renderLog(); renderMeter(); paintChips();
+      toast('Memory merged');
+    };
+    fr.readAsText(f);
+    ev.target.value = '';
   });
 
   $('btn-csv').addEventListener('click', function () {
-    var log = loadLog();
-    if (!log.length) return;
+    if (!MEM.log.length) { toast('Nothing to export'); return; }
     var q = function (s) { return '"' + String(s == null ? '' : s).replace(/"/g, '""') + '"'; };
-    var rows = [['Date', 'Client', 'Phone', 'Locality', 'Property type', 'Benefits', 'Drafts sent']];
-    log.forEach(function (e) {
-      rows.push([e.date, e.name, e.phone, e.loc, e.type, e.benefits, (e.drafts || []).join(' ||| ')]);
+    var rows = [['Date', 'Time', 'Client', 'Phone', 'Locality', 'Property type', 'Language', 'Benefits', 'Mode', 'Sent text']];
+    MEM.log.forEach(function (e) {
+      rows.push([e.date, e.time, e.name, e.phone, e.loc, e.type, e.lang, e.benefits, e.mode, (e.drafts || []).join(' ||| ')]);
     });
     var csv = rows.map(function (r) { return r.map(q).join(','); }).join('\r\n');
     var a = document.createElement('a');
@@ -633,12 +858,17 @@
   });
 
   $('btn-clear').addEventListener('click', function () {
-    if (confirm('Clear the entire sent log? The duplicate check depends on it.')) {
-      localStorage.removeItem(LOG_KEY);
-      renderLog();
-    }
+    if (!confirm('This wipes the log and puts every retired sentence back in circulation. Old wording could then go out a second time. Continue?')) return;
+    if (!confirm('Really clear everything? Export first if you are not sure.')) return;
+    localStorage.removeItem(MEM_KEY);
+    localStorage.removeItem(OLD_KEY);
+    MEM = blankMem();
+    saveMem(); renderLog(); renderMeter(); paintChips();
+    toast('Memory cleared');
   });
 
+  paintChips();
+  renderMeter();
   renderLog();
 })();
 </script>

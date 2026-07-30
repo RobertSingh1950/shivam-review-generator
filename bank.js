@@ -1,0 +1,339 @@
+/* Phrase bank — kept in its own file so adding lines never means touching app logic.
+ *
+ * Every line here is used AT MOST ONCE, ever. The app records which lines have been
+ * spent and removes them from the pool, so no two clients can ever be handed the same
+ * sentence. That is the whole anti-fake design: reviews get filtered by Google (and
+ * spotted by readers) when they share phrasing, so the size of this file is the real
+ * limit on how many reviews the tool can produce before you must write new lines.
+ *
+ * TONE RULES for anything you add here. Real Google reviews are not well-written, and
+ * polish is what makes a review look planted:
+ *   - short sentences, often two of them, sometimes a fragment
+ *   - no semicolons, no dashes, no "moreover", no balanced two-part clauses
+ *   - plain words: good, proper, sahi, thanks, no issue, helped a lot
+ *   - the odd concrete detail (a month, a number, a name) beats any adjective
+ *   - never more than one compliment per line
+ *
+ * Slots: openers carry "{type} in {loc}", benefit lines carry the thing we actually did,
+ * closers carry the recommendation. Placeholders: {brand} {type} {loc} {agent}.
+ */
+window.BANK = {
+  en: {
+    openers: [
+      'Bought a {type} in {loc} through {brand} last month. Much easier than we expected.',
+      'We got our {type} in {loc} with help from {brand}.',
+      'Purchased a {type} in {loc} through {brand}.',
+      'Was searching for a {type} in {loc} for almost a year. Then a friend sent me to {brand}.',
+      'Finalised a {type} in {loc} through {brand}. Happy with how it went.',
+      'Saw around eight or nine properties with {brand} before taking a {type} in {loc}.',
+      'Took a {type} in {loc} through {brand} this year.',
+      'Our search for a {type} in {loc} ended here.',
+      'We are new to Bhiwadi. {brand} helped us buy a {type} in {loc} without much trouble.',
+      'Bought a {type} in {loc} from {brand}. Good experience.',
+      'Met three or four dealers before this. Ended up buying our {type} in {loc} through {brand}.',
+      '{brand} showed us several {type} options in {loc} before we picked one.',
+      'Shifted into our new {type} in {loc} last week. Deal was done by {brand}.',
+      'My father bought a {type} in {loc} and {brand} handled the whole thing.',
+      'Wanted a {type} in {loc} for investment. A colleague told me about {brand}.',
+      'Closed a {type} in {loc} with {brand}. Everything was properly organised.',
+      'Went to {brand} for a {type} in {loc} and bought within three weeks.',
+      'Booked a {type} in {loc} through {brand}. It went exactly the way they told us it would.',
+      'First property for us. A {type} in {loc}, bought through {brand}.',
+      'Bought a {type} in {loc} through {brand} after my brother had a good experience with them.'
+    ],
+    closers: [
+      'Would recommend them to anyone buying in {loc}.',
+      'If you are looking in {loc}, talk to them first.',
+      'Good experience overall. Thank you {agent}.',
+      'Helpful people. Worth contacting if you are buying in Bhiwadi.',
+      'Will go to them again for our next property.',
+      'Recommended for anyone searching around {loc}.',
+      'Thanks {agent} for making it easy.',
+      'Already given their number to two friends looking in {loc}.',
+      'Good team to deal with in Bhiwadi.',
+      'No complaints. Would deal with them again.',
+      'Fully satisfied with how the purchase was handled.',
+      'Worth one visit if {loc} is on your list.',
+      'Thank you {agent} and the team.',
+      'A dealer you can actually trust here.',
+      'Will contact them again when we buy next.',
+      'Glad we did not go with the first dealer we met.',
+      'Smooth and honest work.',
+      'Anyone buying in {loc} should meet them once.',
+      'Really appreciate the effort {agent} put in.',
+      'Happy to recommend them.'
+    ],
+    benefits: {
+      paperwork: [
+        'Registry and paperwork was handled by them from start to end. We hardly had to run around.',
+        'They did the whole registry process. We visited the office only once.',
+        'All documentation was managed by their team.',
+        'Paperwork was the part I was worried about. They handled every bit of it.',
+        'From agreement to registry, every paper was prepared by them.',
+        'Registry day was fully arranged by them and finished in one visit.'
+      ],
+      price: [
+        'They got the price down more than I thought was possible.',
+        'The final rate was better than anything else we were quoted.',
+        'They kept pushing on the price instead of rushing us to close.',
+        'We paid noticeably less than the first asking price.',
+        'They knew the actual rate in that area so we did not overpay.',
+        'The bargaining was done by them and it saved us a good amount.'
+      ],
+      legal: [
+        'All papers were checked before we paid anything. That gave us peace of mind.',
+        'Title and approvals were verified first. They also explained what each paper meant.',
+        'Legal checking was done properly before we put in any money.',
+        'One property had unclear papers and they told us straight away to leave it.',
+        'Title and mutation were both confirmed before the token amount.',
+        'They showed us the full chain of documents and explained it in simple language.'
+      ],
+      fast: [
+        'From the first site visit to registry it took about three weeks.',
+        'Everything moved fast but it never felt rushed.',
+        'Closed much quicker than we had planned for.',
+        'The whole purchase was done within a month of my first call.',
+        'No unnecessary delays at any stage.',
+        'Possession came on the date they had told us.'
+      ],
+      transparent: [
+        'No hidden charges anywhere. Whatever was told at the start is what we paid.',
+        'Pricing was clear from day one. No surprise costs at the end.',
+        'They were upfront about every cost including registry and brokerage.',
+        'Brokerage was told at the beginning and it did not change later.',
+        'Every rupee was explained before we paid it.',
+        'Nothing extra came up at the end, which is rare here.'
+      ],
+      loan: [
+        'They also helped with the home loan file and coordinated with the bank.',
+        'Loan work was handled by their team. That took a big load off us.',
+        'They arranged the bank side along with the property.',
+        'Our loan file was followed up till it got sanctioned.',
+        'They told us which bank would approve faster for this property, and they were right.',
+        'Loan documents were collected and submitted by them.'
+      ],
+      options: [
+        'They only showed properties in our budget. No time wasted.',
+        'No pressure at any point. The decision was left to us.',
+        'They told us which properties were not worth seeing. That saved us weeks.',
+        'We were never pushed towards a property just because it suited them.',
+        'Everything they showed was within what we said we could spend.',
+        'They told us to wait rather than settle for something wrong.'
+      ],
+      support: [
+        'Even after registry they helped with possession and mutation.',
+        'They stayed available after the deal for the remaining formalities.',
+        'Follow up after the sale was as good as before it.',
+        'Electricity and water connection work was also sorted with their help.',
+        'They still pick up the phone months after the purchase.',
+        'Possession and handover were arranged without us chasing anyone.'
+      ],
+      area: [
+        'They know the area well and told us honestly which pockets to avoid.',
+        'They explained the good and bad of each society in {loc}.',
+        'We got a realistic picture of what living in {loc} is actually like.',
+        'They told us the truth about water, power and connectivity in {loc} before we decided.',
+        'Their reading of which parts of {loc} will hold value was practical.',
+        'They explained how {loc} compares with the nearby areas without overselling.'
+      ],
+      responsive: [
+        'Whenever we called or messaged, reply came the same day.',
+        'They stayed available on WhatsApp and answered every small doubt.',
+        'Every question was answered patiently, however basic it was.',
+        'Even on a Sunday they responded when we needed something urgently.',
+        'Never had to follow up twice for anything.',
+        'Calls were always picked up, which is not common with dealers here.'
+      ]
+    }
+  },
+
+  hinglish: {
+    openers: [
+      '{brand} se humne {loc} mein {type} liya. Pura process kaafi smooth raha.',
+      '{loc} mein {type} dhundhne mein {brand} ne bahut help ki.',
+      '{loc} mein {type} ke liye kaafi jagah dekhi, phir {brand} se baat hui.',
+      'Abhi {brand} ke through {loc} mein ek {type} finalise kiya hai.',
+      'Humne {loc} mein {type} {brand} se liya hai. Experience acha raha.',
+      '{brand} ki wajah se {loc} mein apna {type} mil gaya.',
+      'Pehli baar property li hai. {loc} mein {type}, aur {brand} ne puri guidance di.',
+      'Do mahine dhundhne ke baad {brand} ke through {loc} mein {type} liya.',
+      'Dost ne inka naam bataya tha. {loc} mein {type} humne inhi se liya.',
+      '{loc} mein {type} ke liye teen-chaar dealer dekhe. Deal sabse achi inhone karayi.',
+      'Naye {type} mein shift ho gaye hain {loc} mein. Deal {brand} ne karayi thi.',
+      'Investment ke liye {loc} mein {type} dekh raha tha. {brand} ne sahi option dikhaya.',
+      '{brand} ne {loc} mein kaafi {type} dikhaye, phir humne ek finalise kiya.',
+      'Ghar ke liye {loc} mein {type} liya. Pura kaam {brand} ne sambhala.'
+    ],
+    closers: [
+      '{loc} mein property dekh rahe ho to inse zaroor milna.',
+      'Recommend karunga, khaaskar agar {loc} area dekh rahe ho.',
+      'Overall acha raha. Thank you {agent}.',
+      'Bhiwadi mein property ke liye achi team hai.',
+      'Aage bhi zarurat padi to inhi se lenge.',
+      'Thanks {agent}, sab aasan kar diya.',
+      'Do dost ko inka number de chuka hoon.',
+      'Bharosemand log hain. Bina tension ke kaam ho jata hai.',
+      'Koi shikayat nahi. Dobara bhi inhi se karenge.',
+      '{loc} mein lena hai to ek baar mil lena chahiye.',
+      'Puri deal saaf rahi. Acha laga.',
+      'Thanks {agent}, humare liye puri mehnat ki aapne.',
+      'Bhiwadi mein naye ho to inse baat kar lo.',
+      'Ache dealer hain. Recommend karta hoon.'
+    ],
+    benefits: {
+      paperwork: [
+        'Registry aur paperwork ka pura kaam inhone sambhala. Humein bhaag-daud nahi karni padi.',
+        'Saare document aur registry ka kaam inki team ne kiya.',
+        'Agreement se registry tak har kagaz inhone taiyar karaya.',
+        'Registry wale din ka pura intezam inhone kiya. Ek hi visit mein kaam ho gaya.'
+      ],
+      price: [
+        'Rate bhi budget mein negotiate karwa diya.',
+        'Final price baaki jagah se kaafi behtar tha.',
+        'Us area ka sahi rate inhe pata tha, isliye zyada paisa nahi laga.',
+        'Bargaining inhone khud ki. Kaafi paisa bach gaya.'
+      ],
+      legal: [
+        'Paise dene se pehle saare paper check karaye. Bharosa ban gaya.',
+        'Title aur approval pehle verify kiye. Har paper samjhaya bhi.',
+        'Ek property ke paper clear nahi the. Inhone seedha mana kar diya.',
+        'Token dene se pehle title aur mutation dono confirm karaye.'
+      ],
+      fast: [
+        'Site visit se registry tak sab teen hafte mein ho gaya.',
+        'Kaam jaldi hua par jaldbaazi feel nahi hui.',
+        'Pehli call ke ek mahine ke andar deal complete ho gayi.',
+        'Kisi bhi stage par bekaar ki deri nahi hui.'
+      ],
+      transparent: [
+        'Koi hidden charge nahi. Jo shuru mein bataya wahi laga.',
+        'Har cost pehle se clear thi. End mein koi surprise nahi.',
+        'Brokerage shuru mein hi bata diya tha. Baad mein badla nahi.',
+        'Har kharcha samjha kar liya. Kuch chupaya nahi.'
+      ],
+      loan: [
+        'Home loan ki file aur bank ka kaam bhi inhone karwaya.',
+        'Loan mein bhi puri help ki. Bank se khud baat ki.',
+        'Kis bank se jaldi sanction hoga, ye sahi bataya.',
+        'Loan ke saare document inki team ne jama karaye.'
+      ],
+      options: [
+        'Sirf budget wali property dikhayi. Time waste nahi kiya.',
+        'Koi pressure nahi dala. Decision humara hi tha.',
+        'Kaunsi property dekhne layak nahi, ye bhi saaf bataya.',
+        'Apne fayde ke liye kisi property ki taraf nahi dhakela.'
+      ],
+      support: [
+        'Registry ke baad possession aur mutation mein bhi help ki.',
+        'Deal ke baad bhi baaki kaam ke liye available rahe.',
+        'Bijli-paani ke connection ka kaam bhi inhi ki madad se hua.',
+        'Aaj bhi phone uthate hain. Deal ko mahine ho gaye.'
+      ],
+      area: [
+        '{loc} ka area inhe ache se pata hai. Kahan lena sahi hai, saaf bataya.',
+        'Har society ke fayde aur kami dono bataye.',
+        '{loc} mein paani, bijli aur connectivity ki sahi baat pehle hi bata di.',
+        '{loc} aur aas-paas ke area ka farak bina badhaye samjhaya.'
+      ],
+      responsive: [
+        'Jab bhi call ya message kiya, usi din reply mila.',
+        'WhatsApp par hamesha available rahe. Har chhoti baat samjhai.',
+        'Sunday ko bhi zarurat padi to jawab mila.',
+        'Kisi cheez ke liye do baar follow up nahi karna pada.'
+      ]
+    }
+  },
+
+  hi: {
+    openers: [
+      'हमने {brand} से {loc} में {type} लिया। पूरी प्रक्रिया आसान रही।',
+      '{loc} में {type} खोजने में {brand} ने काफी मदद की।',
+      'काफी समय से {loc} में {type} देख रहे थे। फिर {brand} से बात हुई।',
+      'अभी {brand} के ज़रिए {loc} में एक {type} लिया है।',
+      '{brand} की वजह से {loc} में अपना {type} मिल गया।',
+      'पहली बार प्रॉपर्टी ली है। {loc} में {type}, और {brand} ने पूरी जानकारी दी।',
+      'दोस्त ने इनका नाम बताया था। {loc} में {type} हमने इन्हीं से लिया।',
+      '{loc} में {type} के लिए तीन-चार डीलर देखे। सबसे अच्छा सौदा इन्होंने कराया।',
+      'नए {type} में शिफ्ट हो गए हैं {loc} में। सौदा {brand} ने कराया था।',
+      'निवेश के लिए {loc} में {type} देख रहा था। {brand} ने सही विकल्प दिखाया।',
+      '{brand} ने {loc} में कई {type} दिखाए, फिर हमने एक तय किया।',
+      'घर के लिए {loc} में {type} लिया। पूरा काम {brand} ने संभाला।'
+    ],
+    closers: [
+      '{loc} में प्रॉपर्टी देख रहे हैं तो इनसे ज़रूर मिलें।',
+      'भिवाड़ी में प्रॉपर्टी के लिए अच्छी टीम है।',
+      'कुल मिलाकर अच्छा रहा। धन्यवाद {agent}।',
+      'आगे भी ज़रूरत पड़ी तो इन्हीं से लेंगे।',
+      '{loc} के आसपास खोज रहे लोगों को सुझाव दूंगा।',
+      'दो दोस्तों को इनका नंबर दे चुका हूं।',
+      'कोई शिकायत नहीं। दोबारा भी इन्हीं से करेंगे।',
+      '{loc} में लेना है तो एक बार मिल लेना चाहिए।',
+      'पूरा सौदा साफ रहा। अच्छा लगा।',
+      'धन्यवाद {agent}, हमारे लिए पूरी मेहनत की।',
+      'भिवाड़ी में नए हैं तो इनसे बात कर लें।',
+      'अच्छे डीलर हैं। सुझाव दूंगा।'
+    ],
+    benefits: {
+      paperwork: [
+        'रजिस्ट्री और कागज़ी काम इन्होंने संभाला। हमें दौड़-भाग नहीं करनी पड़ी।',
+        'सारे दस्तावेज़ और रजिस्ट्री का काम इनकी टीम ने किया।',
+        'एग्रीमेंट से रजिस्ट्री तक हर कागज़ इन्होंने तैयार कराया।',
+        'रजिस्ट्री वाले दिन का पूरा इंतज़ाम इन्होंने किया। एक ही बार में काम हो गया।'
+      ],
+      price: [
+        'रेट भी बजट में करा दिया।',
+        'अंतिम कीमत बाकी जगहों से बेहतर रही।',
+        'उस इलाके का सही रेट इन्हें पता था, इसलिए ज़्यादा पैसा नहीं लगा।',
+        'मोल-भाव इन्होंने खुद किया। अच्छी बचत हुई।'
+      ],
+      legal: [
+        'पैसे देने से पहले सारे कागज़ जांचे। भरोसा बन गया।',
+        'टाइटल और अप्रूवल पहले जांचे। हर कागज़ समझाया भी।',
+        'एक प्रॉपर्टी के कागज़ साफ नहीं थे। इन्होंने सीधा मना कर दिया।',
+        'टोकन देने से पहले टाइटल और म्यूटेशन दोनों जांचे।'
+      ],
+      fast: [
+        'साइट विज़िट से रजिस्ट्री तक सब तीन हफ्ते में हो गया।',
+        'काम जल्दी हुआ पर जल्दबाज़ी नहीं लगी।',
+        'पहली कॉल के एक महीने में सौदा पूरा हो गया।',
+        'किसी भी चरण पर बेवजह देरी नहीं हुई।'
+      ],
+      transparent: [
+        'कोई छिपा चार्ज नहीं। जो शुरू में बताया वही लगा।',
+        'हर खर्च पहले से साफ था। अंत में कोई सरप्राइज़ नहीं।',
+        'ब्रोकरेज शुरू में ही बता दिया था। बाद में बदला नहीं।',
+        'हर रुपया समझाकर लिया। कुछ छिपाया नहीं।'
+      ],
+      loan: [
+        'होम लोन की फाइल और बैंक का काम भी इन्होंने कराया।',
+        'लोन में भी पूरी मदद की। बैंक से खुद बात की।',
+        'किस बैंक से जल्दी मंजूरी मिलेगी, यह सही बताया।',
+        'लोन के सारे कागज़ इनकी टीम ने जमा कराए।'
+      ],
+      options: [
+        'सिर्फ बजट वाली प्रॉपर्टी दिखाई। समय बर्बाद नहीं किया।',
+        'कोई दबाव नहीं डाला। निर्णय हमारा ही रहा।',
+        'कौन सी प्रॉपर्टी देखने लायक नहीं, यह भी साफ बताया।',
+        'अपने फायदे के लिए किसी प्रॉपर्टी की तरफ नहीं धकेला।'
+      ],
+      support: [
+        'रजिस्ट्री के बाद पज़ेशन और म्यूटेशन में भी मदद की।',
+        'सौदे के बाद भी बाकी काम के लिए उपलब्ध रहे।',
+        'बिजली-पानी के कनेक्शन का काम भी इन्हीं की मदद से हुआ।',
+        'आज भी फोन उठाते हैं। सौदे को महीनों हो गए।'
+      ],
+      area: [
+        '{loc} का इलाका इन्हें अच्छे से पता है। कहां लेना सही है, साफ बताया।',
+        'हर सोसाइटी के फायदे और कमी दोनों बताए।',
+        '{loc} में पानी, बिजली और कनेक्टिविटी की सही बात पहले ही बता दी।',
+        '{loc} और आसपास के इलाकों का फर्क बिना बढ़ाए समझाया।'
+      ],
+      responsive: [
+        'जब भी कॉल या मैसेज किया, उसी दिन जवाब मिला।',
+        'व्हाट्सएप पर हमेशा उपलब्ध रहे। हर छोटी बात समझाई।',
+        'रविवार को भी ज़रूरत पड़ी तो जवाब मिला।',
+        'किसी चीज़ के लिए दो बार फॉलो अप नहीं करना पड़ा।'
+      ]
+    }
+  }
+};
