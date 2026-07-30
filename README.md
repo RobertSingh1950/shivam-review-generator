@@ -39,6 +39,19 @@ Reviews get filtered by Google, and spotted by readers, when they share phrasing
 Verified end to end: 10 consecutive clients, 20 options sent, zero repeated sentences, then a
 clean refusal at client 11.
 
+## Buying and selling
+
+A deal-type toggle switches the whole tool between buyer and seller reviews. A seller review
+cannot open with "Bought a 2BHK", so selling has its own four pools per language (recent and
+looking-back openers and closers) plus its own themes: price achieved, sold quickly, serious
+buyers only, and seller-side paperwork and payment. The WhatsApp opening line changes too, and
+the log records which side each client was on.
+
+## Team guide
+
+`TEAM-MESSAGE-HINGLISH.md` is a copy-paste WhatsApp message explaining the tool to the team.
+The same guide is built into the page itself, at the top, so nobody has to hunt for it.
+
 ## Review themes
 
 Sixteen themes, ticked per client, decide what the review actually talks about:
