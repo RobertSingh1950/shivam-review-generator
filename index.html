@@ -102,7 +102,10 @@
       <option value="hinglish">Hinglish (Roman Hindi)</option>
       <option value="hi">Hindi (देवनागरी)</option>
     </select></div>
+    <div><label for="f-month">Month they bought</label><select id="f-month"></select></div>
+    <div><label for="f-year">Year they bought</label><select id="f-year"></select></div>
   </div>
+  <p class="hint" id="when-note" style="margin:10px 0 0"></p>
 
   <fieldset>
     <legend>What we actually did best for them — pick 1 to 3</legend>
@@ -228,7 +231,10 @@
 
   // The benefit is what Google lifts out as a bolded justification, so each one is a
   // distinct checkable thing we did, not a mood.
+  var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
   var BENEFITS = [
+    // Only true once time has passed, so this one is offered for older deals only.
+    ['hindsight', 'How it turned out since'],
     ['paperwork', 'Registry / paperwork handled'],
     ['price', 'Negotiated a better price'],
     ['legal', 'Title & document verification'],
@@ -246,18 +252,21 @@
   var ASK = {
     en: {
       intro: 'Hi {name}, it was a pleasure helping you with the {type} in {loc}!',
+      introOld: 'Hi {name}, hope you are doing well! It has been a while since we helped you with the {type} in {loc}, and I still remember that deal.',
       body: 'If you have 60 seconds, a quick Google review would mean a lot to our small team:\n{link}\n\nI know you are busy settling in, so I have written out a couple of options based on our work together. Copy one, change it however you like, or write your own. Whatever feels right to you.',
       outro: 'Thank you again, and call me any time you need anything.',
       question: 'Hi {name}, it was a pleasure helping you with the {type} in {loc}!\n\nIf you have a minute, a Google review would really help our small team:\n{link}\n\nNo need to think about what to write. Answering these three in your own words is perfect:\n1. What did you buy and in which area?\n2. What was the most helpful part of working with us?\n3. Would you suggest us to someone else looking there?\n\nThank you again!'
     },
     hinglish: {
       intro: 'Hi {name}, aapke {loc} wale {type} mein help karke acha laga!',
+      introOld: 'Hi {name}, umeed hai aap theek honge! Aapke {loc} wale {type} ko kaafi time ho gaya, par wo deal aaj bhi yaad hai.',
       body: 'Agar 60 second mile to ek chhota sa Google review humari choti si team ke liye bahut matter karta hai:\n{link}\n\nAap abhi shift hone mein busy honge, isliye maine 2 option likh diye hain. Inme se koi copy kar lijiye, apne hisaab se badal lijiye, ya apne shabdon mein likh dijiye. Jaisa aapko theek lage.',
       outro: 'Thank you, aur kabhi bhi kuch zarurat ho to call kar lijiyega.',
       question: 'Hi {name}, aapke {loc} wale {type} mein help karke acha laga!\n\nAgar ek minute mile to Google review humari team ke liye bahut helpful hoga:\n{link}\n\nSochne ki zarurat nahi, bas apne shabdon mein in teen baaton ka jawab likh dijiye:\n1. Kya liya aur kis area mein?\n2. Humare saath kaam karne mein sabse acha kya laga?\n3. Kya kisi aur ko recommend karenge?\n\nThank you!'
     },
     hi: {
       intro: 'नमस्ते {name}, {loc} में आपके {type} में मदद करके अच्छा लगा!',
+      introOld: 'नमस्ते {name}, आशा है आप ठीक होंगे! {loc} वाले आपके {type} को काफी समय हो गया, पर वह सौदा आज भी याद है।',
       body: 'अगर एक मिनट मिले तो एक छोटा सा गूगल रिव्यू हमारी छोटी टीम के लिए बहुत मायने रखता है:\n{link}\n\nआप अभी शिफ्टिंग में व्यस्त होंगे, इसलिए मैंने दो विकल्प लिख दिए हैं। इनमें से कोई कॉपी कर लीजिए, अपने हिसाब से बदल लीजिए, या अपने शब्दों में लिख दीजिए। जैसा आपको ठीक लगे।',
       outro: 'धन्यवाद, और कभी भी कोई ज़रूरत हो तो कॉल कर लीजिएगा।',
       question: 'नमस्ते {name}, {loc} में आपके {type} में मदद करके अच्छा लगा!\n\nअगर एक मिनट मिले तो गूगल रिव्यू हमारी टीम के लिए बहुत मददगार होगा:\n{link}\n\nसोचने की ज़रूरत नहीं, बस अपने शब्दों में इन तीन बातों का जवाब लिख दीजिए:\n1. क्या लिया और किस इलाके में?\n2. हमारे साथ काम करने में सबसे अच्छा क्या लगा?\n3. क्या किसी और को सुझाएंगे?\n\nधन्यवाद!'
@@ -293,6 +302,8 @@
   function slotList(lang, slot) {
     var base = slot === 'opener' ? BANK[lang].openers
       : slot === 'closer' ? BANK[lang].closers
+      : slot === 'openerOld' ? BANK[lang].openersOld
+      : slot === 'closerOld' ? BANK[lang].closersOld
       : (BANK[lang].benefits[slot.slice(2)] || []);
     var custom = (MEM.custom[lang] || {})[slot] || [];
     var out = [];
@@ -363,6 +374,54 @@
       document.execCommand('copy'); document.body.removeChild(ta); toast('Copied');
     }
   }
+  // ── When they bought ────────────────────────────────────────────────────
+  // A purchase from 2024 cannot honestly say "bought last month", and a client who has
+  // lived somewhere a year can say things a fresh buyer cannot. So the date picks which
+  // pool the wording comes from, and supplies the {when} detail ("March 2024") that no
+  // two clients share.
+  function monthsAgo() {
+    var y = parseInt($('f-year').value, 10);
+    if (!y) return null;
+    var mIdx = $('f-month').value === '' ? null : parseInt($('f-month').value, 10);
+    var now = new Date();
+    // With no month named, assume mid-year so a same-year purchase is not misread as old.
+    var m = mIdx === null ? 6 : mIdx;
+    return (now.getFullYear() - y) * 12 + (now.getMonth() - m);
+  }
+  function whenText() {
+    var y = $('f-year').value;
+    if (!y) return '';
+    var mIdx = $('f-month').value;
+    return (mIdx === '' ? '' : MONTHS[parseInt(mIdx, 10)] + ' ') + y;
+  }
+  // Seven months is the line: past that, a buyer talks about living there rather than
+  // about the buying process.
+  function isOld() {
+    var m = monthsAgo();
+    return m !== null && m >= 7;
+  }
+  function slotFor(kind) {
+    return isOld() ? (kind === 'opener' ? 'openerOld' : 'closerOld') : kind;
+  }
+  function renderWhenNote() {
+    var m = monthsAgo(), note = $('when-note');
+    if (m === null) {
+      note.innerHTML = 'No year set, so the drafts will read as a recent purchase and cannot mention when they bought. ' +
+        'Setting the year is the single easiest way to make a review look real.';
+      return;
+    }
+    // With no month named there is no honest month-level answer, so talk in years.
+    var years = Math.floor(m / 12);
+    var human = $('f-month').value === ''
+      ? (parseInt($('f-year').value, 10) === new Date().getFullYear() ? 'this year'
+        : years <= 1 ? 'last year or so' : 'about ' + years + ' years ago')
+      : m < 1 ? 'this month' : m < 12 ? m + ' months ago'
+        : years === 1 ? 'about a year ago' : years + ' years ago';
+    note.innerHTML = 'Bought <b>' + whenText() + '</b>, ' + human + '. Using <b>' +
+      (isOld() ? 'looking-back wording' : 'recent-purchase wording') + '</b>' +
+      (isOld() ? ', and the "How it turned out since" benefit is available.' : '.');
+  }
+
   function phoneDigits() {
     var p = $('f-phone').value.replace(/\D/g, '');
     if (p.length === 10) return '91' + p;
@@ -379,6 +438,29 @@
   options('loc-list', LOCALITIES);
   options('type-list', TYPES);
 
+  // Year alone is the default. A review that says "bought in 2024" reads normal; a review
+  // carrying an exact date reads like a record someone looked up.
+  (function fillDates() {
+    var msel = $('f-month'), ysel = $('f-year'), now = new Date(), i;
+    var o = document.createElement('option');
+    o.value = ''; o.textContent = 'Year only (recommended)';
+    msel.appendChild(o);
+    MONTHS.forEach(function (m, idx) {
+      var op = document.createElement('option');
+      op.value = String(idx); op.textContent = m;
+      msel.appendChild(op);
+    });
+    var blank = document.createElement('option');
+    blank.value = ''; blank.textContent = 'Not sure';
+    ysel.appendChild(blank);
+    for (i = now.getFullYear(); i >= now.getFullYear() - 12; i--) {
+      var oy = document.createElement('option');
+      oy.value = String(i); oy.textContent = String(i);
+      ysel.appendChild(oy);
+    }
+    ysel.value = String(now.getFullYear());
+  })();
+
   var chipEls = {};
   BENEFITS.forEach(function (b) {
     var l = document.createElement('label');
@@ -394,7 +476,8 @@
   });
 
   var slotSel = $('c-slot');
-  [['opener', 'Opening line'], ['closer', 'Closing line']].concat(
+  [['opener', 'Opening line (recent buyer)'], ['closer', 'Closing line (recent buyer)'],
+   ['openerOld', 'Opening line (bought a while ago)'], ['closerOld', 'Closing line (bought a while ago)']].concat(
     BENEFITS.map(function (b) { return ['b:' + b[0], 'Benefit — ' + b[1]]; })
   ).forEach(function (o) {
     var opt = document.createElement('option');
@@ -403,11 +486,15 @@
   });
 
   function paintChips() {
-    var lang = $('f-lang').value;
+    var lang = $('f-lang').value, old = isOld();
     BENEFITS.forEach(function (b) {
       var c = chipEls[b[0]], left = freshCount(lang, 'b:' + b[0]);
-      c.label.className = 'chip' + (c.cb.checked ? ' on' : '') + (left === 0 ? ' dry' : '');
-      c.span.textContent = b[1] + ' (' + left + ')';
+      // "How it turned out since" only makes sense once time has passed.
+      var blocked = b[0] === 'hindsight' && !old;
+      if (blocked && c.cb.checked) c.cb.checked = false;
+      c.cb.disabled = blocked;
+      c.label.className = 'chip' + (c.cb.checked ? ' on' : '') + (left === 0 || blocked ? ' dry' : '');
+      c.span.textContent = b[1] + (blocked ? ' — older deals only' : ' (' + left + ')');
     });
   }
 
@@ -419,11 +506,13 @@
       '" style="width:' + pct + '%"></span></span><span>' + left + ' of ' + total + '</span></div>';
   }
   function renderMeter() {
-    var lang = $('f-lang').value;
+    var lang = $('f-lang').value, old = isOld();
+    var oSlot = slotFor('opener'), cSlot = slotFor('closer');
     var chosen = [].slice.call(document.querySelectorAll('.f-benefit:checked')).map(function (c) { return c.value; });
-    var op = freshCount(lang, 'opener'), opT = slotList(lang, 'opener').length;
-    var cl = freshCount(lang, 'closer'), clT = slotList(lang, 'closer').length;
-    var html = '<div class="bars">' + bar('Opening lines', op, opT) + bar('Closing lines', cl, clT);
+    var op = freshCount(lang, oSlot), opT = slotList(lang, oSlot).length;
+    var cl = freshCount(lang, cSlot), clT = slotList(lang, cSlot).length;
+    var label = old ? ' (looking back)' : ' (recent)';
+    var html = '<div class="bars">' + bar('Opening lines' + label, op, opT) + bar('Closing lines' + label, cl, clT);
     var benefitLeft = 0;
     (chosen.length ? chosen : []).forEach(function (k) {
       var l = freshCount(lang, 'b:' + k), t = slotList(lang, 'b:' + k).length;
@@ -453,7 +542,11 @@
   // cannot be built from unused wording is not built at all. Refusing to generate is the
   // only version of "never repeat" that actually holds once the bank runs low.
   function take(lang, slot, n, r) {
-    return shuffled(slotList(lang, slot).filter(fresh), r).slice(0, n);
+    var usable = slotList(lang, slot).filter(fresh);
+    // Lines that name the month or year are unusable if no year was set, so drop them
+    // rather than emit a sentence with a hole in it.
+    if (!whenText()) usable = usable.filter(function (x) { return x.text.indexOf('{when}') === -1; });
+    return shuffled(usable, r).slice(0, n);
   }
 
   function build(seed) {
@@ -463,14 +556,15 @@
       brand: BRAND,
       type: $('f-type').value.trim(),
       loc: $('f-loc').value.trim(),
-      agent: $('f-agent').value.trim() || (lang === 'hi' ? 'टीम' : 'team')
+      agent: $('f-agent').value.trim() || (lang === 'hi' ? 'टीम' : 'team'),
+      when: whenText()
     };
     var quote = $('f-quote').value.trim();
     var r = rng(seed);
 
     // Every review costs one opening line, one closing line and at least one benefit
     // line, so the scarcest of the three decides how many drafts can exist at all.
-    var openers = take(lang, 'opener', 3, r), closers = take(lang, 'closer', 3, r);
+    var openers = take(lang, slotFor('opener'), 3, r), closers = take(lang, slotFor('closer'), 3, r);
     var pools = {}, totalBenefit = 0;
     chosen.forEach(function (k) {
       pools[k] = take(lang, 'b:' + k, 6, r);
@@ -510,7 +604,8 @@
       drafts.push(parts.join(' '));
       meta.push(ids);
     }
-    return { vars: vars, drafts: drafts, meta: meta, lang: lang, benefits: chosen, short: n < 3 };
+    return { vars: vars, drafts: drafts, meta: meta, lang: lang, benefits: chosen, short: n < 3,
+      old: isOld(), when: vars.when };
   }
 
   // Try a few seeds and keep the set with the least resemblance to anything already out
@@ -624,7 +719,7 @@
       $('ask-text').value = fill(t.question, v);
     } else {
       var opts = includedIndexes().map(function (idx, n) { return 'Option ' + (n + 1) + ':\n' + state.drafts[idx]; }).join('\n\n');
-      $('ask-text').value = [fill(t.intro, v), fill(t.body, v), opts, t.outro]
+      $('ask-text').value = [fill(state.old && t.introOld ? t.introOld : t.intro, v), fill(t.body, v), opts, t.outro]
         .filter(function (x) { return x; }).join('\n\n');
     }
     var to = phoneDigits();
@@ -664,6 +759,7 @@
       loc: state.vars.loc,
       type: state.vars.type,
       lang: state.lang,
+      bought: state.when || '',
       benefits: state.benefits.join('|'),
       mode: state.mode === 'question' ? 'question' : 'drafts',
       drafts: sentIdx.map(function (i) { return state.drafts[i]; })
@@ -774,6 +870,9 @@
   $('f-name').addEventListener('input', function () { buildAsk(); });
   $('f-phone').addEventListener('input', function () { buildAsk(); });
   $('f-lang').addEventListener('change', function () { paintChips(); renderMeter(); });
+  ['f-month', 'f-year'].forEach(function (id) {
+    $(id).addEventListener('change', function () { renderWhenNote(); paintChips(); renderMeter(); });
+  });
 
   [].slice.call(document.querySelectorAll('[data-copy]')).forEach(function (btn) {
     btn.addEventListener('click', function () { copyText($(btn.getAttribute('data-copy')).value); });
@@ -845,9 +944,9 @@
   $('btn-csv').addEventListener('click', function () {
     if (!MEM.log.length) { toast('Nothing to export'); return; }
     var q = function (s) { return '"' + String(s == null ? '' : s).replace(/"/g, '""') + '"'; };
-    var rows = [['Date', 'Time', 'Client', 'Phone', 'Locality', 'Property type', 'Language', 'Benefits', 'Mode', 'Sent text']];
+    var rows = [['Date', 'Time', 'Client', 'Phone', 'Locality', 'Property type', 'Bought', 'Language', 'Benefits', 'Mode', 'Sent text']];
     MEM.log.forEach(function (e) {
-      rows.push([e.date, e.time, e.name, e.phone, e.loc, e.type, e.lang, e.benefits, e.mode, (e.drafts || []).join(' ||| ')]);
+      rows.push([e.date, e.time, e.name, e.phone, e.loc, e.type, e.bought, e.lang, e.benefits, e.mode, (e.drafts || []).join(' ||| ')]);
     });
     var csv = rows.map(function (r) { return r.map(q).join(','); }).join('\r\n');
     var a = document.createElement('a');
@@ -867,6 +966,7 @@
     toast('Memory cleared');
   });
 
+  renderWhenNote();
   paintChips();
   renderMeter();
   renderLog();

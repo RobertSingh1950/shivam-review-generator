@@ -14,6 +14,7 @@ property type + benefit wording Google lifts out as bolded "justifications" in t
 then sends them to the buyer on WhatsApp as copy-paste-or-edit options.
 
 - English, Hinglish and Hindi
+- Wording adapts to when they bought, including the purchase year (see below)
 - One button: **Send on WhatsApp & log**. It opens WhatsApp with the message ready for that
   client's number and, in the same click, logs the deal and retires the wording.
 - Every draft is editable, with live checks: word count, locality named, property type named,
@@ -37,13 +38,34 @@ Reviews get filtered by Google, and spotted by readers, when they share phrasing
 Verified end to end: 10 consecutive clients, 20 options sent, zero repeated sentences, then a
 clean refusal at client 11.
 
+## When they bought
+
+The month and year of the purchase drive the wording, because a client who bought in 2024
+cannot honestly say "bought last month", and one who has lived somewhere two years can say
+things a fresh buyer cannot.
+
+- **Bought within about six months** — the normal pool: how the buying went.
+- **Older than that** — a separate retrospective pool: "we have been living here since 2024",
+  "time has proved they were straight with us", plus a benefit family that only time can
+  confirm (rent matched what we were told, the area developed as promised, papers held up,
+  the rate has since gone up).
+- The message itself changes too, opening with "hope you are doing well, it has been a while"
+  instead of "it was a pleasure helping you".
+- **Year only by default.** A review saying "bought in 2024" reads normal; an exact date reads
+  like someone looked it up. Month is optional. With no year set, no draft will mention timing
+  at all rather than leave a hole in a sentence.
+
+Because the two pools are separate, an old client and a new client can never be handed the
+same line, and reviving old buyers roughly doubles how many reviews the bank supports.
+
 ## Capacity
 
 Each option you send consumes one opening line, one closing line and one benefit line. The
-meter on the page shows what is left. As shipped that is roughly **10 clients per language at
-two options each** (about 30 across all three), and sending one option instead of two doubles
-it. When a language runs low, add lines under "Add your own lines to the bank" — they are saved
-with the memory and travel with the export.
+meter on the page shows what is left in the pool being used. As shipped that is roughly
+**10 recent-buyer plus 6 older-buyer clients per language at two options each** (about 35
+across all three languages), and sending one option instead of two doubles it. When a pool
+runs low, add lines under "Add your own lines to the bank" — the slot list separates
+recent-buyer from older-buyer lines. They are saved with the memory and travel with the export.
 
 ## Rules it is built around
 

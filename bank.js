@@ -63,7 +63,45 @@ window.BANK = {
       'Really appreciate the effort {agent} put in.',
       'Happy to recommend them.'
     ],
+    openersOld: [
+      'We bought our {type} in {loc} through {brand} in {when}. Writing this late but it deserves a review.',
+      'It has been a while since we took our {type} in {loc} through {brand}. Still happy with the decision.',
+      'Bought a {type} in {loc} from {brand} back in {when}. Should have written this earlier.',
+      'We have been living in our {type} in {loc} since {when}. Bought it through {brand}.',
+      'Took a {type} in {loc} through {brand} in {when}. Coming back now to say it worked out well.',
+      'Long overdue review. {brand} sold us our {type} in {loc} and everything they said turned out to be true.',
+      'Our {type} in {loc} was bought through {brand} a while back. No problem till date.',
+      'Bought a {type} in {loc} with {brand} in {when}. Now that we have settled in I can say it was a good decision.',
+      'It is more than a year since {brand} helped us buy our {type} in {loc}.',
+      'We purchased a {type} in {loc} through {brand} in {when}. Writing this after living here for a while.',
+      'Bought our {type} in {loc} from {brand} and we have been here since {when}.',
+      'Our {type} in {loc} was registered in {when} by {brand}. Sharing the experience now.'
+    ],
+    closersOld: [
+      'Still recommend them to anyone buying in {loc}.',
+      'All this time later I have no complaints.',
+      'Would go to them again, and I say that after actually living here.',
+      'Theirs is still the first name I give when someone asks about {loc}.',
+      'Late review, but a genuine one.',
+      'Time has proved they were straight with us.',
+      'Even now they pick up the phone if I call.',
+      'Two of my neighbours bought through them after seeing our experience.',
+      'Recommending them after living here, not just after the deal.',
+      'Thanks {agent}. It has been a good time in this house.',
+      'Happy with the decision even today.',
+      'If you are buying in {loc}, they can be trusted.'
+    ],
     benefits: {
+      hindsight: [
+        'Rent came exactly in the range they had told us.',
+        'The area has developed the way they said it would.',
+        'Papers have held up fine. No issue in mutation or anything after that.',
+        'Possession came on time and nothing went wrong afterwards.',
+        'The rate has gone up since we bought, so their advice on timing was right.',
+        'All this time later there has been no dispute or hidden problem with the property.',
+        'Water and power are exactly as they described, not better and not worse.',
+        'We got a tenant within a month of putting it out, just as they had said.'
+      ],
       paperwork: [
         'Registry and paperwork was handled by them from start to end. We hardly had to run around.',
         'They did the whole registry process. We visited the office only once.',
@@ -180,7 +218,33 @@ window.BANK = {
       'Bhiwadi mein naye ho to inse baat kar lo.',
       'Ache dealer hain. Recommend karta hoon.'
     ],
+    openersOld: [
+      'Humne {loc} mein apna {type} {brand} se {when} mein liya tha. Review likhne mein der ho gayi.',
+      'Kaafi time ho gaya humein {loc} wala {type} liye hue. Aaj bhi decision sahi lagta hai.',
+      '{when} mein {brand} se {loc} mein {type} liya tha. Ab tak koi dikkat nahi.',
+      'Hum {loc} wale {type} mein {when} se reh rahe hain. Deal {brand} ne karayi thi.',
+      'Der se likh raha hoon. {brand} ne humein {loc} mein {type} dilaya tha aur jo bola tha wahi nikla.',
+      '{when} mein {brand} ke through {loc} mein {type} liya. Aaj kehna chahunga ki sahi kiya.',
+      'Ek saal se zyada ho gaya {brand} se {loc} mein {type} lete hue.',
+      'Humara {loc} wala {type} {when} mein register hua tha, {brand} ne karaya tha.'
+    ],
+    closersOld: [
+      'Aaj bhi {loc} mein lene walon ko inhi ka naam deta hoon.',
+      'Itne time baad bhi koi shikayat nahi.',
+      'Rehne ke baad likh raha hoon, sirf deal ke baad nahi.',
+      'Der se sahi, par sacchi baat likh raha hoon.',
+      'Time ne sabit kar diya ki inhone sach bola tha.',
+      'Aaj bhi phone karo to uthate hain.',
+      'Do padosiyon ne humara experience dekh kar inse hi liya.',
+      'Thanks {agent}. Ghar mein time acha guzra hai.'
+    ],
     benefits: {
+      hindsight: [
+        'Kiraya bilkul utna hi aaya jitna inhone bataya tha.',
+        'Area waise hi develop hua jaise inhone kaha tha.',
+        'Kagaz aaj tak sahi hain. Mutation mein bhi koi dikkat nahi aayi.',
+        'Rate tab se badh gaya hai, timing ki salah inki sahi thi.'
+      ],
       paperwork: [
         'Registry aur paperwork ka pura kaam inhone sambhala. Humein bhaag-daud nahi karni padi.',
         'Saare document aur registry ka kaam inki team ne kiya.',
@@ -273,7 +337,33 @@ window.BANK = {
       'भिवाड़ी में नए हैं तो इनसे बात कर लें।',
       'अच्छे डीलर हैं। सुझाव दूंगा।'
     ],
+    openersOld: [
+      'हमने {loc} में अपना {type} {brand} से {when} में लिया था। समीक्षा लिखने में देर हो गई।',
+      'काफी समय हो गया {loc} वाला {type} लिए हुए। आज भी फैसला सही लगता है।',
+      '{when} में {brand} से {loc} में {type} लिया था। अब तक कोई दिक्कत नहीं।',
+      'हम {loc} वाले {type} में {when} से रह रहे हैं। सौदा {brand} ने कराया था।',
+      'देर से लिख रहा हूं। {brand} ने {loc} में {type} दिलाया था और जो कहा वही निकला।',
+      '{when} में {brand} के ज़रिए {loc} में {type} लिया। आज कहूंगा कि सही किया।',
+      'एक साल से ज़्यादा हो गया {brand} से {loc} में {type} लेते हुए।',
+      'हमारा {loc} वाला {type} {when} में रजिस्टर हुआ था, {brand} ने कराया था।'
+    ],
+    closersOld: [
+      'आज भी {loc} में लेने वालों को इन्हीं का नाम देता हूं।',
+      'इतने समय बाद भी कोई शिकायत नहीं।',
+      'रहने के बाद लिख रहा हूं, सिर्फ सौदे के बाद नहीं।',
+      'देर से सही, पर सच्ची बात लिख रहा हूं।',
+      'समय ने साबित कर दिया कि इन्होंने सच कहा था।',
+      'आज भी फोन करो तो उठाते हैं।',
+      'दो पड़ोसियों ने हमारा अनुभव देखकर इन्हीं से लिया।',
+      'धन्यवाद {agent}। घर में समय अच्छा बीता है।'
+    ],
     benefits: {
+      hindsight: [
+        'किराया बिल्कुल उतना ही आया जितना इन्होंने बताया था।',
+        'इलाका वैसे ही विकसित हुआ जैसा इन्होंने कहा था।',
+        'कागज़ आज तक सही हैं। म्यूटेशन में भी कोई दिक्कत नहीं आई।',
+        'रेट तब से बढ़ गया है, समय को लेकर इनकी सलाह सही थी।'
+      ],
       paperwork: [
         'रजिस्ट्री और कागज़ी काम इन्होंने संभाला। हमें दौड़-भाग नहीं करनी पड़ी।',
         'सारे दस्तावेज़ और रजिस्ट्री का काम इनकी टीम ने किया।',
